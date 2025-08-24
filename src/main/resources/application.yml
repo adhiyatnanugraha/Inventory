@@ -1,0 +1,22 @@
+spring:
+  profiles:
+    active: dev
+  flyway:
+    enabled: false
+
+---
+spring:
+  application:
+    name: sayurbox-backend
+    profiles: prod
+server:
+  port: 8080
+
+---
+spring:
+  application:
+    name: sayurbox-backend
+    profiles: dev
+server:
+   port: 8080
+

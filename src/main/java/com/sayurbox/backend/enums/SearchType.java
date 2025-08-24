@@ -1,0 +1,24 @@
+package com.sayurbox.backend.enums;
+
+public enum SearchType {
+    STORAGE_TYPE_SEARCH,
+    LOCATION_DATA_HISTORY,
+    SKU_LOCATION_HISTORY,
+    SUBCATEGORY_BY_CATEGORY,
+    VARIANT_BY_SUBCATEGORY,
+    SUB_VARIANT_BY_VARIANT,
+    WAREHOUSE,
+    STORAGE_TYPE,
+    UOM,
+    CATEGORY,
+    SUBCATEGORY,
+    VARIANT,
+    SUB_VARIANT,
+    LABEL,
+    PACK_SIZE,
+    FARMER,
+    ITEM,
+    SKU_DETAIL,
+    SKU,
+    WASTE_HISTORY;
+}

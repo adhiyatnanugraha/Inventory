@@ -1,0 +1,75 @@
+package com.sayurbox.backend.task;
+
+import com.sayurbox.backend.config.InvConfig;
+import com.sayurbox.backend.persistence.dao.InvStagingJobDao;
+import com.sayurbox.backend.persistence.domain.InvStagingJob;
+import com.sayurbox.backend.service.RedisService;
+import com.sayurbox.backend.service.WasteService;
+import com.sayurbox.backend.util.Constants;
+import com.sayurbox.backend.util.Utilities;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.annotation.Scheduled;
+
+import java.util.Date;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+@Configuration
+public class WasteAutoTask
+{
+    private static final Logger LOGGER = LoggerFactory.getLogger(WasteAutoTask.class);
+
+    @Autowired
+    private WasteService wasteService;
+
+    @Autowired
+    private RedisService redisService;
+
+    @Autowired
+    private InvStagingJobDao invStagingJobDao;
+
+    @Autowired
+    private InvConfig invConfig;
+
+
+    @Scheduled(cron = "${waste.cron}",zone="Asia/Jakarta")
+    public void scheduleTaskWithCronExpression() {
+
+        var nowTime = Utilities.getCurrentDateTime();
+        LOGGER.info("waste scheduller execute at :{}",nowTime);
+        Date startTime = Utilities.getStartOfDay(nowTime);
+        Date endTime = Utilities.getTodayAt(23); //endtime at 23
+
+        Long remainingTime = endTime.getTime() - Utilities.getCurrentDateTime().getTime();
+
+        String isEnable = invConfig.getConfigMap().get(Constants.SCHEDULER_WASTE);
+        Long isExecute = (Long)redisService.getValue(Constants.SCHEDULER_WASTE);
+
+        if(isEnable.equals("true") && Utilities.isBlank(isExecute)) {
+
+            String warehouseUuid = invConfig.getConfigMap().get(Constants.SCHEDULER_WAREHOUSE_UUID);
+
+            if (Utilities.isNotBlank(warehouseUuid)) {
+
+                var createdBy = "system";
+                String codeTransaction = Constants.CODE_TRANSACTION_WASTE;
+
+                List<InvStagingJob> jobList = invStagingJobDao.findAllByCreatedByAndCodeTransactionAndCreatedAtBetween(createdBy, codeTransaction, startTime, endTime);
+                if (Boolean.TRUE.equals(jobList.isEmpty())) {
+                    LOGGER.info("WasteAutoTask running");
+                    wasteService.autoClearWaste(warehouseUuid);
+                    redisService.setValue(Constants.SCHEDULER_WASTE, Utilities.getCurrentDateTime().getTime(), remainingTime, TimeUnit.MILLISECONDS);
+                } else {
+                    LOGGER.info("WasteAutoTask job exist {}", jobList);
+                }
+            } else {
+                LOGGER.info("WasteAutoTask scheduler {}, and warehouse uuid:{}", isEnable, warehouseUuid);
+            }
+        }else{
+            LOGGER.info("Waste scheduler isEnabled: {}, already running at {}", isEnable,isExecute);
+        }
+    }
+}

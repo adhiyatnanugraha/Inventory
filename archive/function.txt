@@ -1,0 +1,239 @@
+StockTakeService:
+	@Transactional
+	public List<InvInventorySummaries> saveSummariesCandidate(JobSheetDto jobPost, String email) {
+		List<PoSkuDto> listPoSku = jobPost.getList();
+		Map<String, InvInventorySummaries> summariesHolder = new HashMap<>();
+		var invWarehouseAreaOri = invWarehouseAreaDao.get(jobPost.getAreaDestination());
+
+		for (PoSkuDto itemPoSku : listPoSku) {
+			String uom = itemPoSku.getUnitOfMeassures();
+			List<PoInboundWeightDto> listSkuWeight = itemPoSku.getPoList();
+
+			for (PoInboundWeightDto skuWeight : listSkuWeight) {
+				String poSkuCode = skuWeight.getWmsPoSkuCode();
+				Date expiryDateOri = skuWeight.getExpiryDate() != null ? new Date(skuWeight.getExpiryDate()) : null;
+				Date inboundDate = skuWeight.getInboundDate() != null ? new Date(skuWeight.getInboundDate()) : null;
+				String supplierUuid = skuWeight.getSupplierId();
+				String supplierName = skuWeight.getSupplierName();
+				String codeGradeOri = skuWeight.getCodeGrade();
+				Double totalQty = 0D;
+
+				List<InvInventorySummaries> oriSummaries = invInventorySummariesDao.findAllBy(poSkuCode, jobPost.getWarehouseDestination(),
+						invWarehouseAreaOri, itemPoSku.getSkuUuid(), codeGradeOri, expiryDateOri);
+				logger.info("oriSummaries : {}", oriSummaries.size());
+
+				Double oriTotalQty = oriSummaries.stream().mapToDouble(InvInventorySummaries::getQty).sum();
+				logger.info("oriTotalQty for poSkuCode {} : {}", poSkuCode, oriTotalQty);
+				invInventorySummariesDao.deleteAll(oriSummaries);	// delete original/existing TO DO
+
+				Double initialWeight = skuWeight.getInitialWeight() != null ? skuWeight.getInitialWeight() : oriTotalQty;
+				logger.info(INITIAL_WEIGHT_PO_SKU_CODE, poSkuCode, initialWeight);
+
+				List<PoItemWeightDto> listSkuItem = skuWeight.getItemList();
+				if(Utilities.isNotBlank(listSkuItem)) {
+					for (PoItemWeightDto skuItemWeight : listSkuItem) {
+						String codeGrade;
+						if(Utilities.isBlank(skuItemWeight.getGrade())){
+							codeGrade = itemPoSku.getSkuUuid();
+						}else{
+							codeGrade = (Utilities.isBlank(skuItemWeight.getGrade().getValue()) ? itemPoSku.getSkuUuid() : skuItemWeight.getGrade().getValue());
+						}
+
+						Integer ripenessLevel = Utilities.isNotBlank(skuItemWeight.getRipeness()) && Utilities.isNotBlank(skuItemWeight.getRipeness().getValue()) ? Integer.parseInt(skuItemWeight.getRipeness().getValue()) : 0;
+						Double qty = Utilities.isBlank(skuItemWeight.getQty()) ? 0 : skuItemWeight.getQty();
+						Date expiryDate = skuItemWeight.getExpiryDate() != null ? new Date(skuItemWeight.getExpiryDate()) : expiryDateOri;
+
+						String skuUuid;
+						if(codeGrade.equals(itemPoSku.getSkuUuid()) || codeGrade.equals(CODE_GRADE_WASTE) || codeGrade.equals(CODE_GRADE_SEMI_WASTE)) {
+							skuUuid = itemPoSku.getSkuUuid();
+						} else {
+							skuUuid = codeGrade;
+						}
+
+						var invWarehouseArea = invWarehouseAreaDao.get(jobPost.getAreaDestination());
+						if(codeGrade.equals(CODE_GRADE_WASTE) || codeGrade.equals(CODE_GRADE_SEMI_WASTE)) {
+							List<InvWarehouseArea> wasteAreas = this.invWarehouseAreaDao.findByWarehouseUuidAndTypeId(jobPost.getWarehouseDestination(), WAREHOUSE_AREA_WASTE_TYPE_ID);
+
+							if(Utilities.isNotBlank(wasteAreas)) {
+								invWarehouseArea = wasteAreas.get(0);
+								ripenessLevel = 0;
+							}
+						}
+
+						InvInventorySummaries invSummaries = inventoryService.determineInventorySummaries(poSkuCode, jobPost.getWarehouseDestination(),
+								invWarehouseArea, skuUuid, codeGrade, expiryDate);	//ripenessLevel
+						logger.info(INV_INVENTORY_SUMMARIES, invSummaries);
+
+						String summariesKey = poSkuCode + "#" + jobPost.getWarehouseDestination() + "#" + invWarehouseArea.getId() + "#" +
+								skuUuid + "#" + codeGrade + "#" + ripenessLevel + (expiryDate != null ? "#" + dateFormat.format(expiryDate) : "");
+						logger.info(SUMMARY_KEY, summariesKey);
+
+						if (Utilities.isNotBlank(invSummaries)) {
+							logger.info(ATTEMPTING_UPDATE_STOCK_TAKE_SUMMARIES, invSummaries.getWmsPoSkuCode());
+							if(summariesHolder.get(summariesKey) != null) {
+								logger.info(EXISTING_STOKE_STAKE_SUMMARIES_FOUND, summariesKey);
+								summariesHolder.get(summariesKey).setQty(summariesHolder.get(summariesKey).getQty() + qty);
+							} else {
+								logger.info(EXISTING_STOKE_STAKE_SUMMARIES_NOT_FOUND, summariesKey);
+								invSummaries.setQty(invSummaries.getQty() + qty);
+								invSummaries.setUpdatedBy(email);
+								invSummaries.setUpdatedAt(Utilities.getCurrentDateTime());
+								summariesHolder.put(summariesKey, invSummaries);
+							}
+						} else {
+							logger.info(LOG_STOCK_TAKE_SUMMARIES, poSkuCode);
+							if(summariesHolder.get(summariesKey) != null) {
+								logger.info(NEW_STOCK_TAKE_SUMMARIES_FOUND, summariesKey);
+								summariesHolder.get(summariesKey).setQty(summariesHolder.get(summariesKey).getQty() + qty);
+							} else {
+								logger.info(NEW_STOCK_TAKE_SUMMARIES_NOT_FOUND, summariesKey);
+								var newItemSummaries = new InvInventorySummaries();
+								newItemSummaries.setWarehouse(jobPost.getWarehouseDestination());
+								newItemSummaries.setWmsPoSkuCode(poSkuCode);
+								newItemSummaries.setCodeGrade(codeGrade);
+								newItemSummaries.setExpiryDate(expiryDate);
+								newItemSummaries.setArea(invWarehouseArea);
+								newItemSummaries.setSkuUuid(skuUuid);
+								newItemSummaries.setQty(qty);
+								newItemSummaries.setInboundDate(inboundDate);
+								newItemSummaries.setIsActive(true);
+								newItemSummaries.setSupplierName(supplierName);
+								newItemSummaries.setSupplierUuid(supplierUuid);
+								newItemSummaries.setUom(Utilities.isNotBlank(skuItemWeight.getUom()) ? skuItemWeight.getUom() : uom);
+								newItemSummaries.setCreatedAt(Utilities.getCurrentDateTime());
+								newItemSummaries.setCreatedBy(email);
+								newItemSummaries.setPhotos(itemPoSku.getPhoto());
+								summariesHolder.put(summariesKey, newItemSummaries);
+							}
+						}
+						totalQty += qty;
+					}
+					logger.info(TOTAL_QTY_PO_SKU_CODE, poSkuCode, totalQty);
+
+					if (!totalQty.equals(initialWeight)) {
+						Double gapQty = initialWeight - totalQty;
+						logger.info("Gap quantity is {} for stock take poSkuCode : {}", gapQty, poSkuCode);
+
+						var gapInvHistory = new InvInventoryHistory();
+						gapInvHistory.setAreaDestination(jobPost.getAreaDestination());
+						gapInvHistory.setAreaSource(jobPost.getAreaSource());
+						gapInvHistory.setCodeGrade(codeGradeOri);
+						gapInvHistory.setCodeTransaction(CODE_TRANSACTION_STOCK_TAKE);
+						gapInvHistory.setExpiryDate(expiryDateOri);
+						gapInvHistory.setInboundDate(inboundDate);
+						gapInvHistory.setQty(gapQty);
+						gapInvHistory.setRipenessLevel(0);	// TO DO
+						gapInvHistory.setSkuUuid(itemPoSku.getSkuUuid());
+						gapInvHistory.setSupplierName(supplierName);
+						gapInvHistory.setSupplierUuid(supplierUuid);
+						gapInvHistory.setUom(uom);
+						gapInvHistory.setWarehouseDestination(jobPost.getWarehouseDestination());
+						gapInvHistory.setWarehouseSource(jobPost.getWarehouseSource());
+						gapInvHistory.setWmsPoSkuCode(poSkuCode);
+						gapInvHistory.setCreatedAt(Utilities.getCurrentDateTime());
+						gapInvHistory.setCreatedBy(email);
+						gapInvHistory.setNote(Constants.STOCK_GAP_TEXT);
+						invInventoryHistoryDao.save(gapInvHistory);	// save gap history
+					}
+				}
+			}
+		}
+
+		logger.info(STOCK_TAKE_LIST_UPDATE_SUMMARIES, summariesHolder.values());
+		List<InvInventorySummaries> listUpdate = invInventorySummariesDao.saveAll(new ArrayList<>(summariesHolder.values()));
+		logger.info(STOCK_TAKE_LIST_UPDATE, listUpdate);
+		return listUpdate;
+	}
+	/**
+	 * @deprecated (when, why, refactoring advice...)
+	 */
+	@Deprecated(since="1.0.0")
+	public List<InvInventorySummaries> saveSummaries(List<InvInventoryHistory> histories, String email){
+		Map<String, InvInventorySummaries> summariesHolder = new HashMap<>();
+
+		for (InvInventoryHistory history : histories) {
+			var invWarehouseArea = invWarehouseAreaDao.get(history.getAreaDestination());
+			String codeGrade = Utilities.isBlank(history.getCodeGrade()) ? history.getSkuUuid() : history.getCodeGrade();
+			String skuUuid;
+			if(codeGrade.equals(history.getSkuUuid()) || codeGrade.equals(CODE_GRADE_WASTE) || codeGrade.equals(CODE_GRADE_SEMI_WASTE)) {
+				skuUuid = history.getSkuUuid();
+			} else {
+				skuUuid = codeGrade;
+			}
+
+			var invSummaries = invInventorySummariesDao.get(history.getWmsPoSkuCode(), history.getWarehouseDestination(),
+					invWarehouseArea, skuUuid, codeGrade, history.getExpiryDate());
+			logger.info(INV_INVENTORY_SUMMARIES, invSummaries);
+
+			String summariesKey = history.getWmsPoSkuCode() + "#" + history.getWarehouseDestination() + "#" + invWarehouseArea.getId() + "#" +
+					skuUuid + "#" + codeGrade + (history.getExpiryDate() != null ? "#" + dateFormat.format(history.getExpiryDate()) : "");
+			logger.info(SUMMARY_KEY, summariesKey);
+
+
+			if (Utilities.isNotBlank(invSummaries)) {
+				logger.info(ATTEMPTING_UPDATE_STOCK_TAKE_SUMMARIES, invSummaries.getWmsPoSkuCode());
+				if(summariesHolder.get(summariesKey) != null) {
+					logger.info(EXISTING_STOKE_STAKE_SUMMARIES_FOUND, summariesKey);
+					summariesHolder.get(summariesKey).setQty(summariesHolder.get(summariesKey).getQty() + history.getQty());
+				} else {
+					logger.info(EXISTING_STOKE_STAKE_SUMMARIES_NOT_FOUND, summariesKey);
+					if(history.getSkuUuid().equals(codeGrade)) {
+						logger.info(UPDATE_EXISTING_ORIGINAL_STOCK_TAKE_QTY, summariesKey);
+						invSummaries.setQty(history.getQty());
+					} else {
+						logger.info(UPDATE_EXISTING_STOCK_TAKE_QTY, summariesKey);
+						invSummaries.setQty(invSummaries.getQty() + history.getQty());
+					}
+					invSummaries.setUpdatedBy(email);
+					invSummaries.setUpdatedAt(Utilities.getCurrentDateTime());
+					summariesHolder.put(summariesKey, invSummaries);
+				}
+			} else {
+				logger.info("Attempting to insert stock take summaries poSkuCode : {}", history.getWmsPoSkuCode());
+				if(summariesHolder.get(summariesKey) != null) {
+					logger.info(NEW_STOCK_TAKE_SUMMARIES_FOUND, summariesKey);
+					summariesHolder.get(summariesKey).setQty(summariesHolder.get(summariesKey).getQty() + history.getQty());
+				} else {
+					logger.info(NEW_STOCK_TAKE_SUMMARIES_NOT_FOUND, summariesKey);
+					var newItemSummaries = new InvInventorySummaries();
+					newItemSummaries.setWarehouse(history.getWarehouseDestination());
+					newItemSummaries.setWmsPoSkuCode(history.getWmsPoSkuCode());
+					newItemSummaries.setCodeGrade(codeGrade);
+					newItemSummaries.setExpiryDate(history.getExpiryDate());
+					newItemSummaries.setArea(invWarehouseArea);
+					newItemSummaries.setSkuUuid(skuUuid);
+					newItemSummaries.setQty(history.getQty());
+					newItemSummaries.setInboundDate(history.getInboundDate());
+					newItemSummaries.setIsActive(true);
+					newItemSummaries.setSupplierName(history.getSupplierName());
+					newItemSummaries.setSupplierUuid(history.getSupplierUuid());
+					newItemSummaries.setUom(history.getUom());
+					newItemSummaries.setCreatedAt(Utilities.getCurrentDateTime());
+					newItemSummaries.setNote(history.getNote());
+					newItemSummaries.setCreatedBy(email);
+					summariesHolder.put(summariesKey, newItemSummaries);
+				}
+			}
+		}
+
+		List<InvInventorySummaries> listUpdate = invInventorySummariesDao.saveAll(new ArrayList<>(summariesHolder.values()));
+		logger.info(STOCK_TAKE_LIST_UPDATE_SUMMARIES, listUpdate);
+		return listUpdate;
+	}
+
+
+InvInventorySummariesDao :
+	private final DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+	/**
+	 * @deprecated (when, why, refactoring advice...)
+	 */
+	@Deprecated(since="1.0.0")
+	public List<InvInventorySummaries> findAllBy(String wmsPoSkuCode, String warehouse, InvWarehouseArea area, String skuUuid, String codeGrade, Date expiryDate) {
+		if (expiryDate != null) {
+			return repository.findAllByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGradeAndExpiryDate(
+					wmsPoSkuCode, warehouse, area.getId(), skuUuid, codeGrade, dateFormat.format(expiryDate));
+		} else {
+			return repository.findAllByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGrade(
+					wmsPoSkuCode, warehouse, area, skuUuid, codeGrade);
+		}
+	}

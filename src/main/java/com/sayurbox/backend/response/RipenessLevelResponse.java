@@ -1,0 +1,18 @@
+package com.sayurbox.backend.response;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+
+import java.util.List;
+
+@Data
+@EqualsAndHashCode(callSuper = true)
+public class RipenessLevelResponse extends WmsResponse {
+
+	private static final Long serialVersionUID = 8718039374744745563L;
+
+	@JsonProperty("data")
+	private List<Integer> ripeness;
+
+}

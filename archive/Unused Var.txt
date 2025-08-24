@@ -1,0 +1,103 @@
+AdditionalInboundService :
+    List<InvInventoryHistory> result = this.saveInvHistory(listStaging,email); (unused)
+RepackService :
+    remainingQty = 0D;
+HttpService :
+	final HttpHeaders headers = new HttpHeaders();
+	final HttpEntity<String> entity = new HttpEntity<>(headers);
+
+	final HttpHeaders headers = new HttpHeaders();
+	final HttpEntity<String> entity = new HttpEntity<>(headers);
+InventoryService :
+    private List<SkuSummariesDto> searchSkuSummariesByAreaId(String warehouseId,Long areaId){
+        List<SkuSummariesDto> listSku = new ArrayList<>();
+        if(areaId > 0) {
+            InvWarehouseArea warehouseArea = invWarehouseAreaDao.get(areaId);
+            LOGGER.info("warehouse area:{}",warehouseArea.getWarehouseCode());
+            List<String> listInvSummaries = invInventorySummariesDao.findDistinctByWarehouseAndArea(warehouseId, areaId);
+            LOGGER.info("list inv summaries distinct:{}",listInvSummaries);
+
+            listSku = ossService.searchManySkuid(listInvSummaries,areaId);
+        }
+        return listSku;
+    }
+StockTransferService :
+	private String getUomFromPackSizeId(String packSizeId) {
+		String uom = null;
+		try {
+			PackSizeDto packSizeDto = ossService.getPackSize(packSizeId);
+			LOGGER.info("PackSizeDto : {}", packSizeDto);
+			if(packSizeDto != null) {
+				SkuUomsDto skuUomsDto = ossService.getUom(packSizeDto.getUomId());
+				LOGGER.info("SkuUomsDto : {}", skuUomsDto);
+				if(skuUomsDto != null) {
+					uom = skuUomsDto.getCode();
+				}
+			}
+		} catch (Exception e) {
+			LOGGER.error("Failed to get SKU UOM.", e);
+		}
+
+		return uom;
+	}
+	private String determineCodeGrade(PoItemWeightDto skuItemWeight, String skuUuid, Long areaDestinationId) {
+		String codeGrade = Utilities.isBlank(skuItemWeight.getGrade()) ? skuUuid : (Utilities.isBlank(skuItemWeight.getGrade().getValue()) ? skuUuid : skuItemWeight.getGrade().getValue());
+
+		InvWarehouseArea areaDestination = invWarehouseAreaDao.get(areaDestinationId);
+		if (areaDestination != null && areaDestination.getTypeId().equals(WAREHOUSE_AREA_WASTE_TYPE_ID)
+				&& !(codeGrade.equals(CODE_GRADE_WASTE) || codeGrade.equals(CODE_GRADE_SEMI_WASTE))) {
+			codeGrade = CODE_GRADE_WASTE;
+		}
+		return codeGrade;
+	}
+Utilities :
+	private static Boolean blankCheck(Object object, String s) {
+		try {
+			PropertyDescriptor pd = new PropertyDescriptor(s, object.getClass());
+			Object data = pd.getReadMethod().invoke(object);
+			if(Objects.isNull(data) || StringUtils.isBlank(data.toString()))
+				return true;
+		} catch (IntrospectionException | IllegalAccessException | InvocationTargetException e) {
+			LOGGER.debug("{} {}", ERROR_OCCURRED, exceptionFormatter(e));
+			return true;
+		}
+		return false;
+	}
+	private static Boolean nullCheck(Object object, String s) {
+		try {
+			PropertyDescriptor pd = new PropertyDescriptor(s, object.getClass());
+			Object data = pd.getReadMethod().invoke(object);
+			if(Objects.isNull(data))
+				return true;
+		} catch (IntrospectionException | IllegalAccessException | InvocationTargetException e) {
+			LOGGER.debug("{} {}", ERROR_OCCURRED, exceptionFormatter(e));
+			return true;
+		}
+		return false;
+	}
+	private static Boolean listEmptyCheck(Object object, String s) {
+		try {
+			PropertyDescriptor pd = new PropertyDescriptor(s, object.getClass());
+			Object data = pd.getReadMethod().invoke(object);
+			if(Objects.isNull(data))
+				return true;
+			List dataList = (List) data;
+			if(CollectionUtils.isEmpty(dataList))
+				return true;
+		} catch (IntrospectionException | IllegalAccessException | InvocationTargetException e) {
+			LOGGER.debug("{} {}", ERROR_OCCURRED, exceptionFormatter(e));
+			return true;
+		}
+		return false;
+	}
+
+syncService :
+    //			String endpoint = "http://localhost:8081/exception/throw";
+
+AdditionalOutboundService :
+		Map<String, InvInventorySummaries> movementMap = new HashMap<>();
+
+StockMovementService:
+
+		List<InvStockBalance> listStockBalances = new ArrayList<>();
+		Map<String, InvInventorySummaries> movementMap = new HashMap<>();

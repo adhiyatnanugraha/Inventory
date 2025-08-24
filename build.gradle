@@ -1,0 +1,131 @@
+plugins {
+	id 'org.springframework.boot' version '2.3.3.RELEASE'
+	id 'io.spring.dependency-management' version '1.0.10.RELEASE'
+	id 'java'
+	id "org.sonarqube" version "3.3"
+	id "jacoco"
+	//id 'org.flywaydb.flyway' version '6.4.4'
+}
+
+group = 'com.sayurbox.backend'
+version = '2.0.2'
+sourceCompatibility = '11'
+
+configurations {
+	compileOnly {
+		extendsFrom annotationProcessor
+	}
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
+	//developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+	implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+	implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-aop'
+	implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+	implementation 'org.springframework.cloud:spring-cloud-starter-aws:2.2.1.RELEASE'
+	//implementation 'org.springframework.cloud:spring-cloud-dependencies:Finchley.SR2'
+	implementation 'org.apache.commons:commons-pool2:2.8.0'
+	implementation 'org.apache.commons:commons-lang3:3.11'
+	implementation 'org.springdoc:springdoc-openapi-ui:1.4.3'
+
+	//implementation "org.flywaydb:flyway-core:6.2.1"
+	//implementation 'org.flywaydb:flyway-core'
+	implementation 'mysql:mysql-connector-java'
+	implementation group: 'com.google.guava', name: 'guava', version: '29.0-jre'
+	implementation group: 'com.vladmihalcea', name: 'hibernate-types-5', version: '2.9.12'
+	implementation group: 'com.fasterxml.jackson.core', name: 'jackson-databind', version: '2.11.1'
+	implementation group: 'org.apache.commons', name: 'commons-collections4', version: '4.4'
+	implementation group: 'com.opencsv', name: 'opencsv', version: '5.2'
+
+
+	//implementation group: 'com.itextpdf', name: 'itextpdf', version: '5.0.6'
+	implementation group: 'net.javacrumbs.shedlock', name: 'shedlock-spring', version: '4.12.0'
+	//implementation group: 'org.springframework.boot', name: 'spring-boot-starter-mail', version: '2.0.1.RELEASE'
+	implementation group: 'com.amazonaws', name: 'aws-java-sdk-ses', version: '1.11.415'
+
+	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testImplementation 'com.h2database:h2:1.4.200'
+	testImplementation 'org.powermock:powermock-module-junit4:2.0.7'
+	testImplementation 'org.powermock:powermock-api-mockito2:2.0.7'
+
+	//monitoring
+	compile 'io.micrometer:micrometer-registry-prometheus:latest.release'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+	//slack
+	implementation 'com.slack.api:slack-api-client:1.10.0'
+}
+
+test {
+	useJUnitPlatform()
+}
+
+bootRun {
+	systemProperties['spring.profiles.active']=project.gradle.startParameter.systemPropertiesArgs['spring.profiles.active'];
+	systemProperties['user.timezone']='Asia/Jakarta';
+}
+
+task copyFiles(type: Copy) {
+	copy {
+		from 'src/main/resources/application-dev.properties', 'src/main/resources/application-local.properties', 'src/main/resources/application-prod.properties', 'src/main/resources/application-ptest.properties'
+		into './../sayurbox-backend-app/config'
+	}
+
+	copy {
+		from 'script/app.sh', 'script/start-app.sh', 'script/stop-app.sh', 'Dockerfile'
+		into './../sayurbox-backend-app'
+	}
+
+	from "build/libs/${rootProject.name}-${version}.jar"
+	into './../sayurbox-backend-app'
+}
+build.finalizedBy copyFiles
+
+bootBuildImage {
+	imageName = "${rootProject.name}:${version}"
+}
+
+springBoot {
+	buildInfo()
+}
+
+ext {
+	sonarProjectName = 'sayurbox-backend-v1.19.0'
+	sonarProjectKey = 'sayurbox-backend-v1.19.0'
+	sonarSources= 'src/main/java/com/sayurbox/backend'
+	sonarTest = 'src/test/java/com/sayurbox/backend'
+	jacocoDestinationFile = "${buildDir}/jacoco/test.exec"
+	jacocoExclusions = ['**/Main*']
+}
+sonarqube {
+	properties {
+		property 'sonar.projectKey', sonarProjectKey
+		property 'sonar.projectName', sonarProjectName
+		property 'sonar.jacoco.reportPath', jacocoDestinationFile
+		property 'sonar.coverage.exclusions', jacocoExclusions
+		property "sonar.sources", sonarSources
+		property "sonar.tests", sonarTest
+		property "sonar.language", "java"
+		property "sonar.dynamicAnalysis", "reuseReports"
+	}
+}
+jacocoTestCoverageVerification {
+	violationRules {
+		rule {
+			limit {
+				minimum = 0.2
+			}
+		}
+	}
+}

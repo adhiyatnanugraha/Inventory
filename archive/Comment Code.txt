@@ -1,0 +1,1764 @@
+Commented Note
+RestExeptionHandler :
+
+    /*@ExceptionHandler(Exception.class)
+    public ResponseEntity<BaseResponse> exceptionHandler(Exception e) {
+        log.info("Error occurred in system {}", WmsUtil.exceptionFormatter(e));
+        BaseResponse errorResponse = new BaseResponse(false, e.getMessage());
+        errorResponse.setUuid(ThreadContext.get(DEFAULT_MDC_UUID_TOKEN_KEY));
+        return new ResponseEntity<>(errorResponse, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<BaseResponse> constraintViolationException(ConstraintViolationException e) {
+        log.info("Bad request: invalid parameter {}", WmsUtil.exceptionFormatter(e));
+        BaseResponse errorResponse = new BaseResponse(false, e.getMessage());
+        errorResponse.setUuid(ThreadContext.get(DEFAULT_MDC_UUID_TOKEN_KEY));
+        for (ConstraintViolation constraintViolation : e.getConstraintViolations()) {
+            errorResponse.setMessage(constraintViolation.getMessageTemplate());
+        }
+        return ResponseEntity.badRequest().body(errorResponse);
+    }
+
+    @ExceptionHandler(BaseException.class)
+    public ResponseEntity<BaseResponse> baseExceptionHandler(BaseException e) {
+        BaseResponse errorResponse = new BaseResponse(false, e.getMessage());
+        errorResponse.setUuid(ThreadContext.get(DEFAULT_MDC_UUID_TOKEN_KEY));
+        return new ResponseEntity<>(errorResponse, HttpStatus.resolve(e.getHttpStatusCode()));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<BaseResponse> badRequestExceptionHandler2(
+            MethodArgumentNotValidException e) {
+        log.info("Bad request: invalid parameter {}", WmsUtil.exceptionFormatter(e));
+        BaseResponse errorResponse = new BaseResponse(false, e.getMessage());
+        errorResponse.setUuid(ThreadContext.get(DEFAULT_MDC_UUID_TOKEN_KEY));
+        BindingResult bindingResult = e.getBindingResult();
+        if (bindingResult.hasErrors()) {
+            for (ObjectError objectError : bindingResult.getAllErrors()) {
+                errorResponse.setMessage(objectError.getDefaultMessage());
+            }
+        }
+        return ResponseEntity.badRequest().body(errorResponse);
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<BaseResponse> badRequestExceptionHandler3(
+            MethodArgumentTypeMismatchException e) {
+        log.info("Bad request: invalid parameter {}", WmsUtil.exceptionFormatter(e));
+        BaseResponse errorResponse = new BaseResponse(false, e.getMessage());
+        errorResponse.setUuid(ThreadContext.get(DEFAULT_MDC_UUID_TOKEN_KEY));
+        errorResponse.setMessage("Please provide " + e.getName() + " in correct format.");
+        return ResponseEntity.badRequest().body(errorResponse);
+    }*/
+
+DataSourceConfig :
+    //@Bean
+    //@ConfigurationProperties(prefix = "oss.oms")
+    //public DataSource ossOmsDataSource() {
+    //    return DataSourceBuilder.create().build();
+    //}
+
+InvConfig :
+
+   /*
+	@Value("${http.port}")
+	private int httpPort;
+
+	@Value("${server.port}")
+	private int httpsPort;
+   **/
+
+//
+//	@Bean
+//	public ServletWebServerFactory servletContainer() {
+//		/*TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory() {
+//			@Override
+//			protected void postProcessContext(Context context) {
+//				SecurityConstraint securityConstraint = new SecurityConstraint();
+//				securityConstraint.setUserConstraint("CONFIDENTIAL");
+//				SecurityCollection collection = new SecurityCollection();
+//				collection.addPattern("/*");
+//				securityConstraint.addCollection(collection);
+//				context.addConstraint(securityConstraint);
+//			}
+//		};*/
+//		TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
+//		tomcat.addAdditionalTomcatConnectors(httpConnector());
+//		return tomcat;
+//	}
+
+/*
+	private Connector httpConnector() {
+		Connector connector = new Connector(TomcatServletWebServerFactory.DEFAULT_PROTOCOL);
+		connector.setScheme("http");
+		connector.setPort(httpPort);
+		connector.setSecure(false);
+		connector.setRedirectPort(httpsPort);
+		return connector;
+	}
+**/
+
+	//@Bean
+	//public ConfigurableServletWebServerFactory webServerFactory(final GracefulShutdown gracefulShutdown) {
+	//    TomcatServletWebServerFactory factory = new TomcatServletWebServerFactory();
+	//    factory.addConnectorCustomizers(gracefulShutdown);
+	//    return factory;
+	//}
+
+SessionValidation :
+
+			//String userAgent = StringUtils.isEmpty(request.getHeader(USER_AGENT1)) ? request.getHeader(USER_AGENT2)
+			//		: request.getHeader(USER_AGENT1);
+			//log.info("userAgent : {}", userAgent);
+
+		//if (!userAgent.equalsIgnoreCase(userInfo.getUserAgent())) {
+		//	response.sendError(HttpStatus.UNAUTHORIZED.value(), MESSAGE_USER_ALREADY_LOGGED_IN);
+		//	return false;
+		//}
+
+		//if(!ossService.getWarehouseCodeToId().containsKey(userInfo.getWarehouseCode())) {
+		//	log.error(MESSAGE_INVALID_WAREHOUSE_CODE);
+		//	response.sendError(HttpStatus.UNAUTHORIZED.value(), MESSAGE_INVALID_WAREHOUSE_CODE);
+		//	return false;
+		//}
+
+		//ThreadContext.put(USER_WAREHOUSE_ID, ossService.getWarehouseCodeToId().get(userInfo.getWarehouseCode()));
+
+MainController :
+
+		/*try {
+			amazonS3Client.doesBucketExistV2(wmsConfig.getConfigMap().get(Constants.S3_BUCKET_NAME_KEY));
+		} catch (Exception e) {
+			return new WmsResponse(false, "Error in s3 connection");
+		}
+		try {
+			WarehousesResponse resp = ossService.checkWmsConnection();
+			if(resp==null || !resp.getIsSuccess())
+				throw new Exception("Error in oss-wms connection");
+		} catch (Exception e) {
+			return new WmsResponse(false, e.getMessage());
+		}*/
+
+StokeTransferController :
+
+    //	@Operation(
+    //			summary = "Submit a Stock Transfer",
+    //			parameters = {
+    //					@Parameter(name = SESSION_ID, description = "User Session ID", in = ParameterIn.HEADER, required = true)
+    //			}
+    //	)
+    //	@PostMapping(value = "/transfer")
+    //	public GenericResponse transferStockTransfer(@RequestBody JobPostRequest jobPostRequest, HttpServletResponse response) {
+    //
+    //		try {
+    //			String email = ThreadContext.get(USER_EMAIL);
+    //			StockTransferResponse jobResponse = stockTransferService.stockTransferSentToWms(jobPostRequest.getJobPost(), email);
+    //			LOGGER.info("stock transfer response : {}", jobResponse);
+    //			return jobResponse;//new DataResponse(jobResponse.getIsSuccess(), jobResponse.getData());
+    //		} catch (Exception e) {
+    //			return Utilities.errorResponse(e, response, LOGGER);
+    //		}
+    //	}
+
+InvInventorySummaryDao :
+			//return repository.getByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGradeAndExpiryDate(
+			//		wmsPoSkuCode, warehouse, area.getId(), skuUuid, codeGrade, DATE_FORMAT.format(expiryDate));
+
+	/*public InvInventorySummaries get(String wmsPoSkuCode, String warehouse, InvWarehouseArea area, String skuUuid, String codeGrade, Integer ripenessLevel, Date expiryDate) {
+		if(expiryDate != null) {
+			return repository.getByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGradeAndRipenessLevelAndExpiryDate(
+					wmsPoSkuCode, warehouse, area.getId(), skuUuid, codeGrade, ripenessLevel, DATE_FORMAT.format(expiryDate));
+		} else {
+			return repository.getByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGradeAndRipenessLevel(
+					wmsPoSkuCode, warehouse, area, skuUuid, codeGrade, ripenessLevel);
+		}
+	}*/
+
+	/*public InvInventorySummaries get(String wmsPoSkuCode, String warehouse, InvWarehouseArea area, String skuUuid, String codeGrade, Integer ripenessLevel, Date inboundDate, Date expiryDate) {
+		if(expiryDate != null) {
+			return repository.getByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGradeAndRipenessLevelAndInboundDateAndExpiryDate(
+					wmsPoSkuCode, warehouse, area.getId(), skuUuid, codeGrade, ripenessLevel, DATE_FORMAT.format(inboundDate), DATE_FORMAT.format(expiryDate));
+		} else {
+			return repository.getByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGradeAndRipenessLevelAndInboundDate(
+					wmsPoSkuCode, warehouse, area.getId(), skuUuid, codeGrade, ripenessLevel, DATE_FORMAT.format(inboundDate));
+		}
+	}*/
+
+	/*public InvInventorySummaries get(String wmsPoSkuCode, String warehouse, InvWarehouseArea area, String skuUuid, String codeGrade, Integer ripenessLevel) {
+		return repository.getByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGradeAndRipenessLevel(
+				wmsPoSkuCode, warehouse, area, skuUuid, codeGrade, ripenessLevel);
+	}*/
+
+
+	/*public List<InvInventorySummaries> findAllBy(String wmsPoSkuCode, String warehouse, InvWarehouseArea area, String skuUuid, String codeGrade, Integer ripenessLevel, Date expiryDate) {
+		if(expiryDate != null) {
+			return repository.findAllByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGradeAndRipenessLevelAndExpiryDate(
+					wmsPoSkuCode, warehouse, area, skuUuid, codeGrade, ripenessLevel, expiryDate);
+		} else {
+			return repository.findAllByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGradeAndRipenessLevel(
+					wmsPoSkuCode, warehouse, area, skuUuid, codeGrade, ripenessLevel);
+		}
+	}*/
+
+
+	/*
+	public InvInventorySummaries findByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndRipenessAndCodeGradeAndExpiryDate(String wmsPoSkuCode,String warehouse, InvWarehouseArea area, String skuUuid,Integer ripeness,String codeGrade, Date expiryDate){
+		return repository.getByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndRipenessLevelAndCodeGradeAndExpiryDate(wmsPoSkuCode,warehouse,area,skuUuid,ripeness, codeGrade,expiryDate);
+	}
+	*/
+
+	/*
+	public InvInventorySummaries findByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGradeAndExpiryDate(String wmsPoSkuCode,String warehouse, InvWarehouseArea area, String skuUuid,String codeGrade, Date expiryDate){
+		return repository.getByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndCodeGradeAndExpiryDate(wmsPoSkuCode,warehouse,area,skuUuid, codeGrade,expiryDate);
+	}
+	*/
+
+InvInventoryHistory :
+
+	//@Column(name = "wms_po_sku_info_id", nullable = false)
+	//private Integer wmsPoSkuInfoId;
+
+	/*public void setExpiryDate(Date expiryDate) {
+		this.expiryDate = expiryDate != null ? removeTimeFromDate(expiryDate) : null;
+	}*/
+
+InvInventorySummaries :
+
+	//@Column(name = "wms_po_sku_info_id", nullable = false)
+	//private Integer wmsPoSkuInfoId;
+
+	//@Column(name = "ripeness_level")
+	//private Integer ripenessLevel;
+
+	/*public void setExpiryDate(Date expiryDate) {
+		this.expiryDate = expiryDate != null ? removeTimeFromDate(expiryDate) : null;
+	}*/
+
+RepackController :
+    //		LOGGER.info("submit JobPostRequest : {}", Utilities.objToJsonString(jobPostRequest));
+
+StockTakeController :
+    //		LOGGER.info("submit JobPostRequest : {}", Utilities.objToJsonString(jobPostRequest));
+
+StockTransferController :
+   //		LOGGER.info("submit JobPostRequest : {}", Utilities.objToJsonString(jobPostRequest));
+
+UserController :
+
+	/*@Operation(
+			summary = "Validate a user",
+			description = "Validate a user using their email and create a session",
+			parameters = {
+					@Parameter(name = "email", description = "User Email", in = ParameterIn.QUERY, required = true)
+			},
+			responses = {
+					@ApiResponse(
+							responseCode = "200",
+							description = "Success response",
+							content = {
+									@Content(schema = @Schema(implementation = ValidateUserResponse.class))
+							}
+					)
+			}
+	)
+	@GetMapping(value = { "/validate" })
+	@ResponseBody
+	public GenericResponse validateUser(@RequestParam String email, HttpServletRequest request, HttpServletResponse response) {
+		try {
+			if (!requestValidator.validateUser(email)) {
+				response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+				return new GenericResponse(false, "Invalid email");
+			}
+
+			ValidateUserResponse dto = userService.getUserByEmail(email);
+			if (dto == null) {
+				response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+				return new GenericResponse(false, "User doesn't exist");
+			} else {
+				String userAgent = StringUtils.isEmpty(request.getHeader(USER_AGENT1)) ? request.getHeader(USER_AGENT2)
+						: request.getHeader(USER_AGENT1);
+				String sessionId = "";
+
+				if (userSessionService.checkEmail(email))
+					sessionId = userSessionService.getSessionForEmail(email);
+
+				if (StringUtils.isBlank(sessionId) || !userSessionService.checkUserSession(sessionId)) {
+					UserInfo userInfo = new UserInfo();
+					userInfo.setEmail(email);
+					userInfo.setRole(String.join(",", dto.getUserRole()));
+					userInfo.setWarehouseUuid(dto.getWarehouseUuid());
+					userInfo.setWarehouseCode(dto.getWarehouseCode());
+					userInfo.setWarehouseName(dto.getWarehouseName());
+					userInfo.setUserAgent(userAgent);
+
+					sessionId = Utilities.generateRandomString(12);
+					boolean isSuccess = userSessionService.addUserSession(sessionId, userInfo);
+					if (!isSuccess) {
+						response.setStatus(HttpServletResponse.SC_SERVICE_UNAVAILABLE);
+						return new GenericResponse(false, "Not able to save session in cache. Try again.");
+					}
+				} *else {
+					response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+					return new GenericResponse(false, MESSAGE_USER_ALREADY_LOGGED_IN);
+				}
+
+				response.addHeader(SESSION_ID, sessionId);
+				response.addHeader("Access-Control-Expose-Headers", SESSION_ID);
+				return dto;
+			}
+		} catch (Exception e) {
+			return Utilities.errorResponse(e, response, LOGGER);
+		}
+	}*/
+
+    //			UserInfo userInfo = userSessionService.getUserInfoForSession(sessionId);
+
+CategoryDto :
+	//private String id;
+	//private Boolean isActive;
+
+InvInventorySummaries :
+	//dto.setRipenessLevel(this.ripenessLevel);
+
+InvInventorySummariesDto :
+	//private Integer ripenessLevel;
+
+		//summaries.setRipenessLevel(this.ripenessLevel);
+
+InvStagingJobDto :
+	//private List<InvStagingDto> list;
+
+PackSizeDto :
+	//private String id;
+	//private Boolean isActive;
+
+PoInboundWeightDto :
+	//private Integer ripenessLevel;
+
+InvInventorySumariesDao :
+    //		return repository.findAllByWarehouseAndAreaAndIsActiveTrue(warehouse,area);
+
+InvStagingDao :
+	//obj.setCreatedBy(obj.getCreatedBy().trim());
+
+		//listObj.forEach(a->{a.setCreatedBy(a.getCreatedBy().trim());});
+
+InvWarehouseAreaDao :
+    //		return repository.findAreaByWarehouseUuid(warehouseUuid);
+
+InvWarehouseArea :
+    //	@ManyToOne
+    //	@JoinColumn(name = "type", referencedColumnName = "type_id")
+    //	private InvWarehouseAreaType warehouseAreaType;
+
+WarehouseAreaRepository :
+    //    @Query(value = "SELECT A.* \n" +
+    //            "FROM wms_dev.inv_warehouse_area as A\n" +
+    //            "where A.warehouse_code = :code", nativeQuery = true)
+    //    List<InvWarehouseArea> findAreaByWarehouseCode(@Param("code") String code);
+
+GenericResponse :
+    //public GenericResponse(Boolean isSuccess, String message) {
+    //	this.isSuccess = isSuccess;
+    //	this.message = message;
+    //}
+
+AdditionalInboundService :
+
+//    public GenericDataResponse syncSku(JobSheetDto jobPost, String createdByMail) {
+//        List<Integer> areaTypesId = new ArrayList<>();
+//        areaTypesId.add(WAREHOUSE_AREA_STORAGE_TYPE_ID);
+//        areaTypesId.add(WAREHOUSE_AREA_PRODUCTION_TYPE_ID);
+//        areaTypesId.add(WAREHOUSE_AREA_STAGING_TYPE_ID);
+//
+//        List<SyncItem> listSku = invInventorySummariesDao.getSyncSkus(jobPost.getWarehouseSource(),areaTypesId);
+//        LOGGER.info("list sku size: {}",listSku.size());
+//
+//        String warehouseUuid = jobPost.getWarehouseSource().trim();
+//
+//        List<SyncSku> listSyncSku = new ArrayList<>();
+//        for (SyncItem item : listSku) {
+//            String skuUuid = item.getSkuUuid().trim();
+//            String uom = item.getUom().trim();
+//            String supplierUuid = item.getSupplierUuid().trim();
+//            Double qty = item.getQuantity();
+//
+//            SyncSku syncSku = new SyncSku();
+//            syncSku.setWarehouseUuid(warehouseUuid);
+//            syncSku.setSkuUuid(skuUuid);
+//            syncSku.setUom(uom);
+//            syncSku.setSupplierUuid(supplierUuid);
+//            syncSku.setQuantity(qty);
+//            syncSku.setReason("Sync SKU From Outbound");
+//
+//            if(Utilities.isNotBlank(item.getExpiryDate())) {
+//                syncSku.setExpiry_date(item.getExpiryDate());
+//            }
+//
+//            listSyncSku.add(syncSku);
+//        }
+//
+//
+//        String base = OSS_SYNC_URL + SYNC_SKU_URL;
+//        String endpoint =  base + "?user=" + createdByMail;
+//
+//        Boolean pingServices = httpService.option(base,String.class,new HashMap<>());
+//
+//        GenericDataResponse result;
+//        if(pingServices) {
+//            result = (GenericDataResponse) httpService.putHeaders(endpoint, GenericDataResponse.class, listSyncSku, new HashMap<>(), new HashMap<>());
+//            LOGGER.info("sync result isSuccess:{}, error:{}, data:{}",result.getIsSuccess(),result.getError(),result.getData());
+//        }else{
+//            result = new GenericDataResponse();
+//            result.setIsSuccess(false);
+//            result.setError("Services not available");
+//        }
+//        return result;
+//    }
+
+AdditionalOutboundService :
+
+
+	/*private InvStagingJob saveStagingJobs(JobSheetDto jobPost,Integer status, String email){
+		InvStagingJob stagingJob = new InvStagingJob();
+
+		if(jobPost.getId() > 0 && jobPost.getId() != null){
+			stagingJob = invStagingJobDao.get(jobPost.getId());
+			stagingJob.setStatus(status);
+			stagingJob.setUpdatedAt(Utilities.getCurrentDateTime());
+			stagingJob.setUpdatedBy(email);
+			LOGGER.info("stagingJob exist: {}", stagingJob);
+		}
+		else{
+			InvWarehouseArea areaSource = invWarehouseAreaDao.get(jobPost.getAreaSource());
+			InvWarehouseArea areaDestination = invWarehouseAreaDao.get(jobPost.getAreaDestination());
+
+			stagingJob.setCreatedAt(Utilities.getCurrentDateTime());
+			stagingJob.setCreatedBy(email);
+			stagingJob.setCodeTransaction(CODE_TRANSACTION_OUTBOUND);
+			stagingJob.setWarehouseSource(jobPost.getWarehouseSource());
+			stagingJob.setWarehouseDestination(jobPost.getWarehouseDestination());
+			stagingJob.setAreaSource(areaSource);
+			stagingJob.setAreaDestination(areaDestination);
+			stagingJob.setStatus(status);
+		}
+		stagingJob = invStagingJobDao.save(stagingJob);
+		LOGGER.info("save staging job : {}", stagingJob);
+		return stagingJob;
+	}
+
+	private List<InvStaging> insertStaging(JobSheetDto jobPost,InvStagingJob stagingJob,String email){
+		List<InvStaging> listStaging = new ArrayList<>();
+		List<PoSkuDto> listPoSku = jobPost.getList();
+		LOGGER.info("listPoSku: {}", listPoSku);
+		for (PoSkuDto itemPoSku : listPoSku) {
+			String sku_uuid = itemPoSku.getSkuUuid();
+			List<PoInboundWeightDto> listSkuWeight = itemPoSku.getPoList();
+			for (PoInboundWeightDto skuWeight : listSkuWeight) {
+				String uom = "";
+				String poSkuCode = skuWeight.getWmsPoSkuCode();
+				List<InvInventorySummaries> listInvSumarries = invInventorySummariesDao.findAllByWmsPoSkuCode(poSkuCode);
+				if(listInvSumarries.size() > 0){
+					uom = listInvSumarries.get(0).getUom();
+				}
+
+				Long expiryDate = skuWeight.getExpiryDate();
+				Long inboundDate = skuWeight.getInboundDate();
+				String supplierUuid = skuWeight.getSupplierId();
+				String supplierName = skuWeight.getSupplierName();
+
+				List<PoItemWeightDto> listSkuItem = skuWeight.getItemList();
+				for (PoItemWeightDto skuItemWeight : listSkuItem) {
+					String grade = skuItemWeight.getGrade().getValue();
+					Double qty = skuItemWeight.getQty();
+					Integer ripenessLevel = Integer.parseInt(skuItemWeight.getRipeness().getValue());
+
+					InvStaging invStaging = new InvStaging();
+					invStaging.setCreatedAt(Utilities.getCurrentDateTime());
+					invStaging.setInvStagingJob(stagingJob);
+					invStaging.setCodeGrade(grade); // conventional, imperfect, waste, semi_waste
+					invStaging.setExpiryDate(new Date(expiryDate));
+					invStaging.setInboundDate(new Date(inboundDate));
+					invStaging.setQty(qty);
+					invStaging.setRipenessLevel(ripenessLevel);
+					invStaging.setSkuUuid(sku_uuid);
+					invStaging.setSkuNumber(itemPoSku.getSkuNumber());
+					invStaging.setSkuName(itemPoSku.getSkuName());
+					invStaging.setSupplierUuid(supplierUuid);
+					invStaging.setSupplierName(supplierName);
+					invStaging.setUom(uom);
+					invStaging.setWmsPoSkuCode(poSkuCode);
+					invStaging.setCreatedBy(email);
+					listStaging.add(invStaging);
+				}
+			}
+		}
+		listStaging = invStagingDao.saveList(listStaging);
+		LOGGER.debug("save staging outbound: {}", listStaging.size());
+		return listStaging;
+	}*/
+
+	/*private List<InvStaging> saveStaging(JobSheetDto jobPost,InvStagingJob stagingJob,String email){
+		List<InvStaging> listStaging = new ArrayList<>();
+		if(jobPost.getId() > 0 && jobPost.getId() != null){
+			listStaging = invStagingDao.getDetailsByJob(stagingJob);
+			if(Utilities.isNotBlank(listStaging)){
+				invStagingDao.deleteAll(listStaging);
+			}
+		}
+		listStaging = insertStaging(jobPost,stagingJob,email);
+		return listStaging;
+	}*/
+
+    //			LOGGER.info("invSummaries : {}", invSummaries);
+
+//	public GenericDataResponse syncSku(JobSheetDto jobPost, String createdByMail) {
+//		List<Integer> areaTypesId = new ArrayList<>();
+//		areaTypesId.add(WAREHOUSE_AREA_STORAGE_TYPE_ID);
+//		areaTypesId.add(WAREHOUSE_AREA_PRODUCTION_TYPE_ID);
+//		areaTypesId.add(WAREHOUSE_AREA_STAGING_TYPE_ID);
+//
+//		List<SyncItem> listSku = invInventorySummariesDao.getSyncSkus(jobPost.getWarehouseSource(),areaTypesId);
+//		LOGGER.info("list sku size: {}",listSku.size());
+//
+//		String warehouseUuid = jobPost.getWarehouseSource().trim();
+//
+//		List<SyncSku> listSyncSku = new ArrayList<>();
+//		for (SyncItem item : listSku) {
+//			String skuUuid = item.getSkuUuid().trim();
+//			String uom = item.getUom().trim();
+//			String supplierUuid = item.getSupplierUuid().trim();
+//			Double qty = item.getQuantity();
+//
+//			SyncSku syncSku = new SyncSku();
+//			syncSku.setWarehouseUuid(warehouseUuid);
+//			syncSku.setSkuUuid(skuUuid);
+//			syncSku.setUom(uom);
+//			syncSku.setSupplierUuid(supplierUuid);
+//			syncSku.setQuantity(qty);
+//			syncSku.setReason("Sync SKU From Outbound");
+//
+//			if(Utilities.isNotBlank(item.getExpiryDate())) {
+//				syncSku.setExpiry_date(item.getExpiryDate());
+//			}
+//
+//			listSyncSku.add(syncSku);
+//		}
+//
+//
+//		String base = OSS_SYNC_URL + SYNC_SKU_URL;
+//		String endpoint =  base + "?user=" + createdByMail;
+//
+//		Boolean pingServices = httpService.option(base,String.class,new HashMap<>());
+//
+//		GenericDataResponse result;
+//		if(pingServices) {
+//			result = (GenericDataResponse) httpService.putHeaders(endpoint, GenericDataResponse.class, listSyncSku, new HashMap<>(), new HashMap<>());
+//			LOGGER.info("sync result isSuccess:{}, error:{}, data:{}",result.getIsSuccess(),result.getError(),result.getData());
+//		}else{
+//			result = new GenericDataResponse();
+//			result.setIsSuccess(false);
+//			result.setError("Services not available");
+//		}
+//		return result;
+//	}
+
+AdditionalOutboundService :
+	//Integer ripenessLevel = Utilities.isBlank(skuItemWeight.getRipeness()) ? skuWeight.getRipenessLevel() : (Utilities.isBlank(skuItemWeight.getRipeness().getValue()) ? skuWeight.getRipenessLevel() : Integer.parseInt(skuItemWeight.getRipeness().getValue()));
+
+	//		LOGGER.debug("Outbound listPoBySkuId size: {}", Utilities.isBlank(listPoBySkuId) ? 0 : listPoBySkuId.size());
+
+	//inboundWeightDto.setRipenessLevel(poBySkuId.getRipenessLevel());
+
+    //		String warehouse = "19744ad3-c498-11e9-bc06-42010ace910c"; //sentul prod
+    //		String warehouse = "c78a5512-8e78-11e9-9220-42010ace9102";
+
+InventoryService :
+       //LOGGER.debug("inventory warehouse area : {}", listOfwarehouseArea);
+
+        //LOGGER.debug("warehouse area DTO found : {}", listWarehouseAreDto.size());
+
+        //LOGGER.debug("inventory warehouse area : {}", listOfwarehouseArea);
+
+        //LOGGER.debug("warehouse area DTO found : {}", listwarehouseAreDto.size());
+
+            //LOGGER.info("SkuSummariesDto : {}", skuSummary);
+
+        //LOGGER.info("code description found : {}", gradeWasteCodeDesriptions.size());
+
+
+    /*public List<SkuSearchDto> searchSkuSummaries(String warehouseId, Long areaId, String desc, Boolean haveTargetRepack, Boolean haveTargetMovement){
+        List<SkuSummariesDto> skuList = null;
+        SkuSummariesResponse skuSummariesResponse = null;
+//        if( areaId > 0 && Utilities.isBlank(desc)){
+//            skuList = this.searchSkuSummariesByAreaId(warehouseId,areaId);
+//        }else{
+//            if(!StringUtils.isNumeric(desc)) {
+//                skuSummariesResponse = ossService.getSkuByDescriptionWithLimit(desc, DEFAULT_SKU_LIMIT_SEARCH);
+//
+////                LOGGER.info("search sku summaries pages:{}, ",skuSummariesResponse.getPages());
+////                LOGGER.info("search sku size: {}, get sku by description:{}, ",skuSummariesResponse.getSkuData().size(),skuSummariesResponse.getSkuData());
+//            }
+//            else {
+//                skuSummariesResponse = ossService.getSkuBySkuNumber(desc);
+////                LOGGER.info("get sku by sku number:{}",skuSummariesResponse);
+//            }
+//            skuList = new ArrayList<SkuSummariesDto>(skuSummariesResponse.getSkuData());
+//        }
+
+        if(!StringUtils.isNumeric(desc)) {
+            skuSummariesResponse = ossService.getSkuByDescriptionWithLimit(desc, DEFAULT_SKU_LIMIT_SEARCH);
+        }
+        else {
+            skuSummariesResponse = ossService.getSkuBySkuNumber(desc);
+        }
+
+        skuList = new ArrayList<>(skuSummariesResponse.getSkuData());
+
+        LOGGER.info("skuList : {}", skuList.size());
+        if(Utilities.isNotBlank(skuList)) {
+            List<String> sku_uuids = new ArrayList<>();
+
+            for (SkuSummariesDto itemStock : skuList) {
+                LOGGER.info("sku uuid - sku description  : {} - {}", itemStock.getId(), itemStock.getSkuDescription());
+                sku_uuids.add(itemStock.getId());
+            }
+            LOGGER.info("list sku uuid : {}", sku_uuids);
+
+            List<SkuSearch> skuSearchs = invInventorySummariesDao.searchSkuByWarehouseAndArea(warehouseId, areaId, sku_uuids);
+            LOGGER.info("sku Searchs : {} ", skuSearchs);
+
+            List<SkuSearchDto> listSkuDto = new ArrayList<>();
+            for (SkuSearch itemSearch : skuSearchs) {
+                String itemSkuid = itemSearch.getUuid().trim();
+                //LOGGER.info("itemSearch sku uuid: {} ", itemSearch.getUuid().trim());
+                for (SkuSummariesDto skuSummaries : skuList) {
+                    if (skuSummaries.getId().equals(itemSkuid)) {
+                        Double packSize = null;
+                        String category = null;
+
+                        // get variant/category
+                        try {
+                            //LOGGER.info("Variant ID : {}", skuSummaries.getVariantId());
+                            VariantDto variantDto = ossService.getVariant(skuSummaries.getVariantId());
+                            LOGGER.info("VariantDto : {}", variantDto);
+                            if (variantDto != null) {
+                                //LOGGER.info("Category ID : {}", variantDto.getCategoryId());
+                                CategoryDto categoryDto = ossService.getCategory(variantDto.getCategoryId());
+                                LOGGER.info("CategoryDto : {}", categoryDto);
+                                if (categoryDto != null) {
+                                    category = categoryDto.getName();
+                                }
+                            }
+                        } catch (Exception e) {
+                            LOGGER.error("Failed to get SKU variant or category.", e);
+                        }
+
+                        // get pack size
+                        try {
+                            //LOGGER.info("Pack size ID : {}", skuSummaries.getPackSizeId());
+                            PackSizeDto packSizeDto = ossService.getPackSize(skuSummaries.getPackSizeId());
+                            LOGGER.info("PackSizeDto : {}", packSizeDto);
+                            if (packSizeDto != null) {
+                                packSize = packSizeDto.getQuantity();
+                            }
+                        } catch (Exception e) {
+                            LOGGER.error("Failed to get SKU pack size.", e);
+                        }
+
+                        String originalUom = getUomFromPackSizeId(skuSummaries.getPackSizeId());
+
+                        Date targetDate = determineTargetDate();
+                        List<String> skuUuids = new ArrayList<>();
+                        skuUuids.add(itemSkuid);
+
+                        if(haveTargetRepack){
+                            List<InvTargetRepack> invTargetRepacks = getTargetRepacks(warehouseId, targetDate, skuUuids);
+                            if(invTargetRepacks.size() <= 0) {
+                                continue;
+                            }else{
+                                List<TargetRepackProgressDto> targetRepackProgress = new ArrayList<>();
+                                for(InvTargetRepack targetRepack:invTargetRepacks){
+                                    targetRepackProgress.add(new TargetRepackProgressDto(targetRepack.getTargetUom(),targetRepack.getTotalPack(),targetRepack.getSlot()));
+                                }
+                                listSkuDto.add(new SkuSearchDto(itemSkuid, skuSummaries.getSkuNumber(), skuSummaries.getSkuDescription(),
+                                        warehouseId, itemSearch.getUnitOfMeasures(), originalUom, itemSearch.getTotalWeight(), skuSummaries.getImageMd(),
+                                        category, packSize, targetRepackProgress, null));
+                            }
+                            continue;
+                        }
+                        if(haveTargetMovement) {
+                            List<InvTargetMovement> invTargetMovement = getTargetMovement(warehouseId,targetDate, skuUuids);
+                            if(invTargetMovement.size() <= 0) {
+                                continue;
+                            }else{
+                                List<TargetMovementProgressDto> targetMovementProgress = new ArrayList<>();
+                                for(InvTargetMovement targetMovement:invTargetMovement){
+                                    targetMovementProgress.add(new TargetMovementProgressDto(targetMovement.getTotalMove(),targetMovement.getTargetUos()));
+                                }
+                                listSkuDto.add(new SkuSearchDto(itemSkuid, skuSummaries.getSkuNumber(), skuSummaries.getSkuDescription(),
+                                        warehouseId, itemSearch.getUnitOfMeasures(), originalUom, itemSearch.getTotalWeight(), skuSummaries.getImageMd(),
+                                        category, packSize, null, targetMovementProgress));
+                            }
+                            continue;
+                        }
+                        listSkuDto.add(new SkuSearchDto(itemSkuid, skuSummaries.getSkuNumber(), skuSummaries.getSkuDescription(),
+                                warehouseId, itemSearch.getUnitOfMeasures(), originalUom, itemSearch.getTotalWeight(), skuSummaries.getImageMd(),
+                                category, packSize));
+                    }
+                }
+            }
+
+            return listSkuDto;
+        }
+        else
+            return null;
+    }*/
+
+                        //LOGGER.info("Variant ID : {}", skuSummaries.getVariantId());
+                        //LOGGER.info("VariantDto : {}", variantDto);
+                            //LOGGER.info("Category ID : {}", variantDto.getCategoryId());
+                            //LOGGER.info("CategoryDto : {}", categoryDto);
+                        //LOGGER.info("Pack size ID : {}", skuSummaries.getPackSizeId());
+                        //LOGGER.info("PackSizeDto : {}", packSizeDto);
+                        //LOGGER.info("Variant ID : {}", skuSummaries.getVariantId());
+                        //LOGGER.info("VariantDto : {}", variantDto);
+                            //LOGGER.info("Category ID : {}", variantDto.getCategoryId());
+                            //LOGGER.info("CategoryDto : {}", categoryDto);
+                        //LOGGER.info("Pack size ID : {}", skuSummaries.getPackSizeId());
+                        //LOGGER.info("PackSizeDto : {}", packSizeDto);
+            //LOGGER.info("skuList : {}", skuList.size());
+                //LOGGER.info("sku uuid - sku description  : {} - {}", itemStock.getId(), itemStock.getSkuDescription());
+
+                //List<SkuSearchDto> listSkuDto = new ArrayList<>();
+                    //LOGGER.info("itemSearch sku uuid: {} ", itemSearch.getUuid().trim());
+                                //LOGGER.info("Variant ID : {}", skuSummaries.getVariantId());
+                                //LOGGER.info("VariantDto : {}", variantDto);
+                                    //LOGGER.info("Category ID : {}", variantDto.getCategoryId());
+                                                                        //LOGGER.info("CategoryDto : {}", categoryDto);
+                                //LOGGER.info("Pack size ID : {}", skuSummaries.getPackSizeId());
+                                                                //LOGGER.info("PackSizeDto : {}", packSizeDto);
+
+
+
+                            /*if(haveTargetRepack){
+                                List<InvTargetRepack> invTargetRepacks = getTargetRepacks(warehouseId, targetDate, skuUuids);
+                                if(invTargetRepacks.size() <= 0) {
+                                    continue;
+                                }else{
+                                    List<TargetRepackProgressDto> targetRepackProgress = new ArrayList<>();
+                                    for(InvTargetRepack targetRepack:invTargetRepacks){
+                                        targetRepackProgress.add(new TargetRepackProgressDto(targetRepack.getTargetUom(),targetRepack.getTotalPack(),targetRepack.getSlot()));
+                                    }
+                                    listSkuDto.add(new SkuSearchDto(itemSkuid, skuSummaries.getSkuNumber(), skuSummaries.getSkuDescription(),
+                                            warehouseId, itemSearch.getUnitOfMeasures(), originalUom, itemSearch.getTotalWeight(), skuSummaries.getImageMd(),
+                                            category, packSize, targetRepackProgress, null));
+                                }
+                                continue;
+                            }*/
+//                            if(haveTargetMovement) {
+//                                List<InvTargetMovement> invTargetMovement = getTargetMovement(warehouseId,targetDate, skuUuids);
+//                                if(invTargetMovement.size() <= 0) {
+//                                    continue;
+//                                }else{
+//                                    List<TargetMovementProgressDto> targetMovementProgress = new ArrayList<>();
+//                                    for(InvTargetMovement targetMovement:invTargetMovement){
+//                                        targetMovementProgress.add(new TargetMovementProgressDto(targetMovement.getTotalMove(),targetMovement.getTargetUos()));
+//                                    }
+//                                    listSkuDto.add(new SkuSearchDto(itemSkuid, skuSummaries.getSkuNumber(), skuSummaries.getSkuDescription(),
+//                                            warehouseId, itemSearch.getUnitOfMeasures(), originalUom, itemSearch.getTotalWeight(), skuSummaries.getImageMd(),
+//                                            category, packSize, null, targetMovementProgress));
+//                                }
+//                                continue;
+//                            }
+
+
+        //LOGGER.info("determineTargetDate createdDate : {}", createdDate);
+        //LOGGER.info("determineTargetDate todayAtCutOffHour : {}", todayAtCutOffHour);
+
+
+//        if( areaId > 0 && Utilities.isBlank(desc)){
+//            skuList = this.searchSkuSummariesByAreaId(warehouseId,areaId);
+//        }else {
+//            if (!StringUtils.isNumeric(desc)) {
+//                skuSummariesResponse = ossService.getSkuByDescriptionWithLimit(desc, DEFAULT_SKU_LIMIT_SEARCH);
+//                LOGGER.info("waste get sku by description:{}", skuSummariesResponse);
+//            } else {
+//                skuSummariesResponse = ossService.getSkuBySkuNumber(desc);
+//                LOGGER.info("waste get sku by sku number:{}", skuSummariesResponse);
+//            }
+//            skuList = new ArrayList<SkuSummariesDto>(skuSummariesResponse.getSkuData());
+//        }
+
+           //InvInventorySummaries summaries = invInventorySummariesDao.get(summariesDto.getWmsPoSkuCode(),
+            //        summariesDto.getWarehouse(), area, summariesDto.getSkuUuid(), summariesDto.getCodeGrade(),
+            //        summariesDto.getRipenessLevel(), summariesDto.getExpiryDate());
+
+        /*
+        InvInventorySummaries invSummaries = invInventorySummariesDao.get(poSkuCode, warehouse, area, skuUuid, codeGrade, expiryDate);
+        if(invSummaries != null) {
+            return invSummaries;
+        }
+
+        List<InvInventorySummaries> summaries = invInventorySummariesDao.findAllBy(poSkuCode, warehouse, area,
+                skuUuid, codeGrade, ripenessLevel, expiryDate);
+        if(Utilities.isNotBlank(summaries)) {
+            if(summaries.size() > 1) {
+                LOGGER.info("Multiple summaries found, determining highest quantity ..");
+                invSummaries = summaries.stream().max(Comparator.comparing(InvInventorySummaries::getQty)).get();
+            } else {
+                invSummaries = summaries.get(0);
+            }
+        } else {
+            invSummaries = null;
+        }
+        return invSummaries;*/
+
+                //Integer ripenessLevelOri = skuWeight.getRipenessLevel();
+//            String supplierUuid = syncHistory.get().getSupplier();
+//            syncHistoryDto.setSupplierUuid(supplierUuid);
+//                LOGGER.info("sync result: {}", Utilities.objToJsonString(result));
+//            LOGGER.info("sync result: {}", Utilities.objToJsonString(errorResponse));
+
+OssService :
+	//private Map<String, String> warehouseCodeToId;
+
+		//getAllWarehouseList();
+		//getSkuList(true);
+
+	/*public Map<String, String> getWarehouseMap() {
+		return getWarehouseMap(false);
+	}*/
+
+	/*public Map<String, String> getWarehouseMap(boolean reloadCache) {
+		Map<String, String> warehouseMap = (Map<String, String>) redisService.getValue(Constants.REDIS_KEY_WAREHOUSE);
+		if (WmsUtil.isBlank(warehouseMap) || reloadCache) {
+			LOGGER.info("Fetching warehouse data from OSS");
+			warehouseMap = new LinkedHashMap<>();
+			List<WarehousesDto> warehousesResponse = getWarehouses().getData();
+			//warehouseCodeToId = new HashMap<>();
+			for (WarehousesDto dto : warehousesResponse) {
+				warehouseMap.put(dto.getId(), dto.getCode() + Constants.VALUE_SEPARATOR + dto.getName());
+				//warehouseCodeToId.put(dto.getCode(), dto.getId());
+			}
+			redisService.setValue(Constants.REDIS_KEY_WAREHOUSE, warehouseMap,
+					Long.parseLong(wmsConfig.getConfigMap().get(Constants.REDIS_DEFAULT_TIMEOUT)), TimeUnit.MINUTES);
+		}
+		return warehouseMap;
+	}*/
+
+		//String url = OSS_WMS_URL + Constants.SKU_SUMMARIES_URL + "/filter?skuDescription="+description;
+		//map.put("skuDescription", description);
+		//map.put("limit", limit);
+
+		//SkuSummariesResponse  response = (SkuSummariesResponse ) httpService.get(OSS_WMS_URL+Constants.SKU_SUMMARIES_URL_FILTER_DESC,new SkuSummariesResponse (), map);
+
+				//packSizeMap.put(dto.getId(), dto.getQuantity() + Constants.VALUE_SEPARATOR + dto.getUomId()
+				//		+ Constants.VALUE_SEPARATOR + wmsService.getUomNameById(dto.getUomId()));
+
+
+		//LOGGER.info("PackSize : {}", packSize);
+
+				//LOGGER.info("UOM : {}", uom);
+
+		//LOGGER.info("Variant : {}", variant);
+
+
+		//LOGGER.info("Category : {}", category);
+
+
+
+	/*public List<SkuListDto> getSkuDescList(boolean reloadCache) {
+		List<SkuListDto> skuDescList = (List<SkuListDto>) redisService.getValue(Constants.REDIS_KEY_SKU_LIST);
+		if (skuDescList == null || reloadCache) {
+			Map<String, String> skuMap = getSkuMap(reloadCache);
+			skuDescList = new ArrayList<>();
+			for (Map.Entry<String, String> entry : skuMap.entrySet()) {
+				String[] skuVals = entry.getValue().split(Constants.VALUE_SEPARATOR);
+				SkuListDto dto = new SkuListDto();
+				dto.setSkuUuid(entry.getKey());
+				dto.setSkuNumber(skuVals[0]);
+				dto.setSkuDescription(skuVals[1]);
+				dto.setStorageType(skuVals[2]);
+				skuDescList.add(dto);
+			}
+			redisService.setValue(Constants.REDIS_KEY_SKU_LIST, skuDescList,
+					Long.parseLong(wmsConfig.getConfigMap().get(Constants.REDIS_DEFAULT_TIMEOUT)), TimeUnit.MINUTES);
+		}
+		return skuDescList;
+	}*/
+
+	/*public Map<String, String> getSkuMap(boolean reloadCache) {
+		Map<String, String> skuMap = (Map<String, String>) redisService.getValue(Constants.REDIS_KEY_SKU);
+		if (MapUtils.isEmpty(skuMap) || reloadCache) {
+			LOGGER.info("Fetching sku data from OSS");
+			skuMap = new LinkedHashMap<>();
+			int page = 0;
+			int totalPages = 1;
+			Map<String, String> storageTypeIdToName = new HashMap<>();
+			SkuSummariesResponse skuSummariesResponse = getSkusWithPagination(page, Constants.DEFAULT_PAGE_SIZE, true);
+			if (!StringUtils.isEmpty(skuSummariesResponse.getPages()))
+				totalPages = Integer.parseInt(skuSummariesResponse.getPages());
+
+			while (true) {
+				List<SkuSummariesDto> skuResponse = skuSummariesResponse.getSkuData();
+				if (CollectionUtils.isEmpty(skuResponse))
+					break;
+				for (SkuSummariesDto dto : skuResponse) {
+					String displayName ="";
+					if(storageTypeIdToName.containsKey(dto.getStorageTypeId()))
+						displayName = storageTypeIdToName.get(dto.getStorageTypeId());
+					else {
+						displayName = wmsService.getDisplayStorageTypeName(dto.getStorageTypeId());
+						storageTypeIdToName.put(dto.getStorageTypeId(), displayName);
+					}
+					skuMap.put(dto.getId(),
+							dto.getSkuNumber() + Constants.VALUE_SEPARATOR +
+							dto.getSkuDescription()+ Constants.VALUE_SEPARATOR +
+							displayName + Constants.VALUE_SEPARATOR +
+							dto.getImageSm());
+				}
+				page++;
+				if (page < totalPages)
+					skuSummariesResponse = getSkusWithPagination(page, Constants.DEFAULT_PAGE_SIZE, true);
+				else
+					break;
+			}
+			redisService.setValue(Constants.REDIS_KEY_SKU, skuMap,
+					Long.parseLong(wmsConfig.getConfigMap().get(Constants.REDIS_DEFAULT_TIMEOUT)), TimeUnit.MINUTES);
+		}
+		return skuMap;
+	}*/
+
+RepackService :
+			//invSummariesOri.getSupplierUuid();
+
+			//invSummariesOri.getSupplierName();
+
+			//invSummariesOri.getUom();
+
+				//Integer ripenessLevelOri = skuWeight.getRipenessLevel();
+
+
+	/*public List<InvInventorySummaries> saveSummaries(JobSheetDto jobPost, String email){
+
+		InvStagingJob stagingJob = invStagingJobDao.get(jobPost.getId(), CODE_TRANSACTION_REPACK);
+		List<PoSkuCodeStaging> listPoSkuCodes = invStagingDao.getDistinctWmsPoSkuCode(stagingJob.getId());
+		List<String> wmsPoSkuCodeList = new ArrayList<>();
+
+		for (PoSkuCodeStaging poSkuCode : listPoSkuCodes) {
+			wmsPoSkuCodeList.add(poSkuCode.getWmsPoSkuCode());
+		}
+
+		List<InvInventorySummaries> listUpdate = new ArrayList<>();
+		InvInventorySummaries invSummaries =null;
+		List<InvHistory> invHistoyList = invInventoryHistoryDao.findHistoryByStagingJobId(stagingJob.getId());
+		for(InvHistory itemHistory:invHistoyList){
+			InvWarehouseArea invWarehouseArea = invWarehouseAreaDao.get(itemHistory.getAreaSource());
+			InvWarehouseArea invWarehouseAreaStaging = invWarehouseAreaDao.get(itemHistory.getAreaDestination());
+			invSummaries = invInventorySummariesDao.findByWmsPoSkuCodeAndWarehouseAndAreaAndSkuUuidAndParentIdAndIsUnpack(itemHistory.getWmsPoSkuCode(),itemHistory.getWarehouseSource(),invWarehouseArea, itemHistory.getSkuUuid(), 0,true);
+		 	if(Utilities.isNotBlank(invSummaries)){
+				List<InvItemHistory> invListHistory = invInventoryHistoryDao.findHistoryByWmsPoSkuCodeAndStagingJobId(itemHistory.getWmsPoSkuCode(),stagingJob.getId());
+				Double totalItemQty = invListHistory.stream().mapToDouble(x -> x.getQty()).reduce(0, (a, b) -> a + b);
+				Double avaliableQty = invSummaries.getQty() * 0.2;
+				Double avaliableQtyMinus =invSummaries.getQty() * (-0.2);
+				Double restQty = invSummaries.getQty()-totalItemQty;
+				if(totalItemQty >= avaliableQtyMinus && totalItemQty <= avaliableQty ){
+					for(InvItemHistory invHistory:invListHistory){
+						InvInventorySummaries newItemSummaries = new InvInventorySummaries();
+						newItemSummaries.setParentId(invSummaries.getId().intValue());
+						newItemSummaries.setPack(invHistory.getPack());
+						newItemSummaries.setWarehouse(invHistory.getWarehouseDestination());
+						newItemSummaries.setWmsPoSkuCode(invHistory.getWmsPoSkuCode());
+						newItemSummaries.setCodeGrade(invHistory.getCodeGrade());
+						newItemSummaries.setExpiryDate(null);
+						newItemSummaries.setArea(invWarehouseAreaStaging);
+						newItemSummaries.setRipenessLevel(null);
+						newItemSummaries.setSkuUuid(invHistory.getSkuUuid());
+						newItemSummaries.setQty(invHistory.getQty());
+						newItemSummaries.setInboundDate(null);
+						newItemSummaries.setIsActive(true);
+						newItemSummaries.setSupplierName(invHistory.getSupplierName());
+						newItemSummaries.setSupplierUuid(invHistory.getSupplierUuid());
+						newItemSummaries.setUom(invHistory.getUom());
+						newItemSummaries.setCreatedAt(Utilities.getCurrentDateTime());
+						newItemSummaries.setCreatedBy(email);
+						newItemSummaries.setIsUnpack(false);
+						listUpdate.add(newItemSummaries);
+					}
+					invSummaries.setQty(restQty);
+				}
+
+			}
+		}
+
+		if(listUpdate.size() > 0) {
+			listUpdate = invInventorySummariesDao.saveAll(listUpdate);
+			LOGGER.info("list update summaries:{}", listUpdate);
+		}
+		if(invSummaries !=null)
+		{
+			invInventorySummariesDao.save(invSummaries);
+			LOGGER.info("update summaries:{}", invSummaries.getQty());
+		}
+
+		return listUpdate;
+	}*/
+
+	// if (code grade = waste and code grade = semiwaste) then area=waste and ripeness=0
+
+                                //newItemSummaries.setRipenessLevel(ripenessLevel);
+
+					//LOGGER.info("totalQty for poSkuCode {} : {}", poSkuCode, totalQty);
+					//LOGGER.info("totalPack for poSkuCode {} : {}", poSkuCode, totalPack);
+					// if (code grade = waste and code grade = semiwaste) then area=waste and ripeness=0
+
+
+		//newHistory.setAreaSource(summary.getArea().getId());
+		//newHistory.setAreaDestination(area.getId());
+
+
+
+	/*private InvInventorySummaries determineInventorySummaries(String poSkuCode, String warehouse, InvWarehouseArea area,
+															  String skuUuid, String codeGrade, Integer ripenessLevel, Date expiryDate) {
+		LOGGER.info("poSkuCode : {}", poSkuCode);
+		LOGGER.info("warehouse : {}", warehouse);
+		LOGGER.info("area : {}", area);
+		LOGGER.info("skuUuid : {}", skuUuid);
+		LOGGER.info("codeGrade : {}", codeGrade);
+		LOGGER.info("ripenessLevel : {}", ripenessLevel);
+		LOGGER.info("expiryDate : {}", expiryDate);
+		InvInventorySummaries invSummaries = invInventorySummariesDao.get(poSkuCode, warehouse, area,
+				skuUuid, codeGrade, ripenessLevel, expiryDate);
+		LOGGER.info("invSummaries repack : {}", invSummaries);
+		if(invSummaries != null) {
+			return invSummaries;
+		}
+
+		List<InvInventorySummaries> summaries = invInventorySummariesDao.findAllBy(poSkuCode, warehouse, area,
+				skuUuid, codeGrade, ripenessLevel, expiryDate);
+		if(Utilities.isNotBlank(summaries)) {
+			if(summaries.size() > 1) {
+				LOGGER.info("Multiple summaries found, determining highest quantity ..");
+				invSummaries = summaries.stream().max(Comparator.comparing(InvInventorySummaries::getQty)).get();
+			} else {
+				invSummaries = summaries.get(0);
+			}
+		} else {
+			invSummaries = null;
+		}
+
+		return invSummaries;
+	}*/
+
+					//this.saveInvHistory(jobPost, email);
+
+			//JobSheetDto jobSheetDto = saveStaging(jobPost, 1, email, CODE_TRANSACTION_REPACK);
+			//InvStagingJob stagingJob = invStagingJobDao.get(jobSheetDto.getId(), CODE_TRANSACTION_REPACK);
+			//List<InvStaging> listStaging = invStagingDao.getDetailsByJob(stagingJob);
+			//this.saveInvHistory(listStaging, email);
+
+
+
+	/*public JobSheetDto saveStaging(JobSheetDto jobPost,Integer status,String email,String codeTransaction){
+		if(jobPost.getId() != null && jobPost.getId() > 0){
+			InvStagingJob stagingJob = invStagingJobDao.get(jobPost.getId());
+			List<InvStaging> listStaging = invStagingDao.getDetailsByJob(stagingJob);
+			if(Utilities.isNotBlank(listStaging)){
+				invStagingDao.deleteAll(listStaging);
+			}
+		}
+		JobSheetDto jobSheetDto = insertStaging(jobPost,status,email,codeTransaction);
+		return jobSheetDto;
+	}
+
+	private JobSheetDto insertStaging(JobSheetDto jobPost, Integer status, String email, String codeTransaction) {
+		List<InvStaging> listStaging = new ArrayList<>();
+		List<PoSkuDto> listPoSku = jobPost.getList();
+		for (PoSkuDto itemPoSku : listPoSku) {
+			String skuUuid = itemPoSku.getSkuUuid();
+			Integer skuNumber = Utilities.isBlank(itemPoSku.getSkuNumber()) ? null : itemPoSku.getSkuNumber();
+			String skuName = Utilities.isBlank(itemPoSku.getSkuName()) ? null : itemPoSku.getSkuName();
+			String uom = itemPoSku.getUnitOfMeassures();
+			List<PoInboundWeightDto> listSkuWeight = itemPoSku.getPoList();
+			for (PoInboundWeightDto skuWeight : listSkuWeight) {
+				Boolean isEdit = !Utilities.isBlank(skuWeight.getEdit()) && skuWeight.getEdit();
+
+				List<PoItemWeightDto> listSkuItem = skuWeight.getItemList();
+				if (Utilities.isNotBlank(listSkuItem)) {
+					for (PoItemWeightDto skuItemWeight : listSkuItem) {
+						String codeGrade = inventoryService.determineCodeGrade(skuItemWeight, skuUuid, jobPost.getAreaDestination());
+						LOGGER.info("codeGrade : {}", codeGrade);
+
+						Integer ripenessLevel = 0;
+						if (codeGrade.equals(CODE_GRADE_WASTE) || codeGrade.equals(CODE_GRADE_SEMI_WASTE)) {
+							ripenessLevel = 0;
+						} else {
+							if (Utilities.isNotBlank(skuItemWeight.getRipeness())) {
+								if (skuItemWeight.getRipeness().getValue() != null) {
+									ripenessLevel = Integer.parseInt(skuItemWeight.getRipeness().getValue());
+								}
+							}
+						}
+
+						Double qty = Utilities.isBlank(skuItemWeight.getQty()) ? null : skuItemWeight.getQty();
+						Integer pack = Utilities.isBlank(skuItemWeight.getPack()) ? null : skuItemWeight.getPack();
+						String note = Utilities.isBlank(skuItemWeight.getNote()) ? null : skuItemWeight.getNote();
+						String wasteType = Utilities.isBlank(skuItemWeight.getWasteType()) ? null : (Utilities.isBlank(skuItemWeight.getWasteType().getValue()) ? null : skuItemWeight.getWasteType().getValue());
+						//Long expiryDate = skuItemWeight.getExpiryDate() != null ? skuItemWeight.getExpiryDate() : expiryDateOri;
+
+						InvStaging invStaging = new InvStaging();
+						invStaging.setCreatedAt(Utilities.getCurrentDateTime());
+						invStaging.setCodeGrade(codeGrade);
+						//invStaging.setExpiryDate(expiryDate != null ? new Date(expiryDate) : null);
+						//invStaging.setInboundDate(inboundDate != null ? new Date(inboundDate) : null);
+						invStaging.setQty(qty);
+						invStaging.setRipenessLevel(ripenessLevel);
+						invStaging.setSkuUuid(skuUuid);
+						//invStaging.setSupplierUuid(supplierUuid);
+						//invStaging.setSupplierName(supplierName);
+						invStaging.setUom(Utilities.isNotBlank(skuItemWeight.getUom()) ? skuItemWeight.getUom() : uom);
+						//invStaging.setWmsPoSkuCode(poSkuCode);
+						//invStaging.setCodeOutbound(codeOutbound);
+						//invStaging.setCodeInbound(codeInbound);
+						invStaging.setPack(pack);
+						invStaging.setNote(note);
+						invStaging.setIsEdited(isEdit);
+						invStaging.setSkuNumber(skuNumber);
+						invStaging.setSkuName(skuName);
+						invStaging.setCreatedBy(email);
+						invStaging.setPhotos(itemPoSku.getPhoto());
+						//invStaging.setUploadPhotos(uploadPhotos);
+						invStaging.setWasteType(wasteType);
+						if (codeTransaction.equals(CODE_TRANSACTION_REPACK)) {
+							invStaging.setIsUnpack(true);
+						}
+						listStaging.add(invStaging);
+					}
+				} else {
+					if (status == 0) {   //save status
+						InvStaging invStaging = new InvStaging();
+						invStaging.setCreatedAt(Utilities.getCurrentDateTime());
+						//invStaging.setExpiryDate(expiryDateOri != null ? new Date(expiryDateOri) : null);
+						//invStaging.setInboundDate(new Date(inboundDate));
+						invStaging.setCodeGrade(null);
+						invStaging.setRipenessLevel(null);
+						invStaging.setQty(null);
+						invStaging.setSkuUuid(skuUuid);
+						//invStaging.setSupplierUuid(supplierUuid);
+						//invStaging.setSupplierName(supplierName);
+						//invStaging.setWmsPoSkuCode(poSkuCode);
+						invStaging.setSkuNumber(skuNumber);
+						invStaging.setSkuName(skuName);
+						invStaging.setCreatedBy(email);
+						invStaging.setPhotos(itemPoSku.getPhoto());
+						listStaging.add(invStaging);
+					}
+				}
+			}
+		}
+
+		List<InvStaging> newListStaging = new ArrayList<>();
+		if (listStaging.size() > 0) {
+			InvStagingJob objStagingJob = inventoryService.saveStagingJobs(jobPost, status, email, codeTransaction);
+			for (InvStaging invStaging : listStaging) {
+				invStaging.setInvStagingJob(objStagingJob);
+				newListStaging.add(invStaging);
+			}
+
+			invStagingDao.saveList(newListStaging);
+			jobPost.setId(objStagingJob.getId());
+		}
+		return jobPost;
+	}*/
+						//LOGGER.info("Get SKU name from cache, skuUuid: {}, skuName: {}", item.getSkuUuid(), skuCacheMap.get(item.getSkuUuid()));
+						//LOGGER.info("Get SKU name from SB, skuUuid: {}, skuName: {}", item.getSkuUuid(), skuByIdResponse.getSkuData().getSkuDescription());
+
+
+
+	/*public TotalWeightBySkuDto getTotalWeightBySkuRepack(String warehouseId, String skuId, String uom) {
+		TotalWeightBySku totalSkuWeight = invInventorySummariesDao.findTotalWeightBySkuRepack(warehouseId, skuId, uom);
+		TotalWeightBySkuDto totalSkuWeightDto = null;
+		if (Utilities.isNotBlank(totalSkuWeight)) {
+			totalSkuWeightDto = new TotalWeightBySkuDto(totalSkuWeight.getSkuUuid(), totalSkuWeight.getTotalWeight(), totalSkuWeight.getUom());
+		}
+
+		return totalSkuWeightDto;
+	}*/
+			//LOGGER.info("InvTargetRepack : {}", invTargetRepack);
+
+
+		//LOGGER.info("determineTargetDate createdDate : {}", createdDate);
+
+		//LOGGER.info("determineTargetDate todayAtCutOffHour : {}", todayAtCutOffHour);
+
+StockMovementService :
+
+//				uom = listInvSumarries.get(0).getUom();
+
+//		InvStagingJob stagingJob = inventoryService.saveStagingJobs(jobPost,0,email,CODE_TRANSACTION_STOCK_MOVEMENT);
+//		List<InvStaging> stagingResult = inventoryService.saveStaging(jobPost,stagingJob,email);
+//		jobPost.setId(stagingJob.getId());
+
+					//LOGGER.info("Get SKU name from cache, skuUuid: {}, skuName: {}", item.getSkuUuid(), skuCacheMap.get(item.getSkuUuid()));
+
+						//LOGGER.info("Get SKU name from SB, skuUuid: {}, skuName: {}", item.getSkuUuid(), skuByIdResponse.getSkuData().getSkuDescription());
+
+//		String warehouse = "19744ad3-c498-11e9-bc06-42010ace910c"; //sentul prod
+//		String warehouse = "c78a5512-8e78-11e9-9220-42010ace9102";
+
+StockTakeService :
+					//LOGGER.info("Get SKU name from cache, skuUuid: {}, skuName: {}", item.getSkuUuid(), skuCacheMap.get(item.getSkuUuid()));
+
+						//LOGGER.info("Get SKU name from SB, skuUuid: {}, skuName: {}", item.getSkuUuid(), skuByIdResponse.getSkuData().getSkuDescription());
+
+			//String codeGrade = stagingItem.getCodeGrade();
+
+			//String uom = "";
+
+				//uom = listInvSumarries.get(0).getUom();
+
+											//String codeOutbound = Utilities.isBlank(skuItemWeight.getCodeOutbound()) ? null : (Utilities.isBlank(skuItemWeight.getCodeOutbound().getValue()) ? null : skuItemWeight.getCodeOutbound().getValue());
+                							//String codeInbound = Utilities.isBlank(skuItemWeight.getCodeInbound()) ? null : (Utilities.isBlank(skuItemWeight.getCodeInbound().getValue()) ? null : skuItemWeight.getCodeInbound().getValue());
+
+			//Integer ripenessLevel = Utilities.isBlank(history.getRipenessLevel()) ? 0 : history.getRipenessLevel();
+
+					//newItemSummaries.setRipenessLevel(ripenessLevel);
+
+				//Integer ripenessLevelOri = skuWeight.getRipenessLevel();
+
+				//InvInventorySummaries invSummariesOri = inventoryService.determineInventorySummaries(poSkuCode, jobPost.getWarehouseDestination(),
+				//		invWarehouseAreaOri, itemPoSku.getSkuUuid(), codeGradeOri, ripenessLevelOri, expiryDateOri);
+				//LOGGER.info("InvInventorySummaries ORI : {}", invSummariesOri);
+
+				//String summariesKeyOri = poSkuCode + "#" + jobPost.getWarehouseDestination() + "#" + invWarehouseAreaOri.getId() + "#" +
+				//		itemPoSku.getSkuUuid() + "#" + codeGradeOri + "#" + ripenessLevelOri + (expiryDateOri != null ? "#" + dateFormat.format(expiryDateOri) : "");
+				//LOGGER.info("summariesKey ORI : {}", summariesKeyOri);
+
+								/*if(skuUuid.equals(codeGrade) && codeGrade.equals(codeGradeOri) && ripenessLevel.equals(ripenessLevelOri)) {
+									LOGGER.info("Updating existing original stock take quantity : {}", summariesKey);
+									invSummaries.setQty(qty);
+								} else {
+									LOGGER.info("Updating existing stock take quantity : {}", summariesKey);
+									invSummaries.setQty(invSummaries.getQty() + qty);
+								}*/
+
+								//newItemSummaries.setRipenessLevel(ripenessLevel);
+
+					//Integer ripenessLevel = 0;
+
+	//ripenessLevel = Utilities.isBlank(skuItemWeight.getRipeness()) ? 0 : (Utilities.isBlank(skuItemWeight.getRipeness().getValue()) ? 0 : Integer.parseInt(skuItemWeight.getRipeness().getValue()));
+	//newItemSummaries.setRipenessLevel(ripenessLevel);
+	//Integer ripenessLevel = 0;
+    //		LOGGER.info("Stock take listUpdate summaries: {}", summariesHolder.values());
+    //		LOGGER.info("Stock take listUpdate: {}", listUpdate);
+	//Integer ripenessLevelOri = skuWeight.getRipenessLevel();
+	//newItemSummaries.setRipenessLevel(ripenessLevel);
+	//gapInvHistory.setRipenessLevel(invSummariesOri.getRipenessLevel());
+	/*public boolean validateJob(JobSheetDto jobPost) {
+		boolean success = true;
+		List<PoSkuDto> listPoSku = jobPost.getList();
+		InvWarehouseArea invWarehouseAreaOri = invWarehouseAreaDao.get(jobPost.getAreaDestination());
+
+		for (PoSkuDto itemPoSku : listPoSku) {
+			List<PoInboundWeightDto> listSkuWeight = itemPoSku.getPoList();
+
+			for (PoInboundWeightDto skuWeight : listSkuWeight) {
+				String poSkuCode = skuWeight.getWmsPoSkuCode();
+				Date expiryDate = skuWeight.getExpiryDate() != null ? new Date(skuWeight.getExpiryDate()) : null;
+				String codeGradeOri = skuWeight.getCodeGrade();
+				Integer ripenessLevelOri = skuWeight.getRipenessLevel();
+
+				InvInventorySummaries invSummariesOri = inventoryService.determineInventorySummaries(poSkuCode, jobPost.getWarehouseDestination(),
+						invWarehouseAreaOri, itemPoSku.getSkuUuid(), codeGradeOri, ripenessLevelOri, expiryDate);
+				LOGGER.info("validateJob InvInventorySummaries ORI : {}", invSummariesOri);
+
+				String summariesKeyOri = poSkuCode + "#" + jobPost.getWarehouseDestination() + "#" + invWarehouseAreaOri.getId() + "#" +
+						itemPoSku.getSkuUuid() + "#" + codeGradeOri + "#" + ripenessLevelOri + (expiryDate != null ? "#" + dateFormat.format(expiryDate) : "");
+				LOGGER.info("validateJob summariesKey ORI : {}", summariesKeyOri);
+
+				List<PoItemWeightDto> listSkuItem = skuWeight.getItemList();
+				if (Utilities.isNotBlank(listSkuItem)) {
+					for (PoItemWeightDto skuItemWeight : listSkuItem) {
+						if (invSummariesOri == null) {
+							success = false;
+							skuItemWeight.setIsSuccess(Boolean.FALSE);
+							skuItemWeight.setMessage(MESSAGE_INVENTORY_SUMMARIES_NOT_FOUND);
+						}
+					}
+				}
+			}
+		}
+		return success;
+	}*/
+	/*private InvInventorySummaries determineInventorySummaries(String poSkuCode, String warehouse, InvWarehouseArea area,
+															  String skuUuid, String codeGrade, Integer ripenessLevel, Date expiryDate) {
+		LOGGER.info("poSkuCode : {}", poSkuCode);
+		LOGGER.info("warehouse : {}", warehouse);
+		LOGGER.info("area : {}", area);
+		LOGGER.info("skuUuid : {}", skuUuid);
+		LOGGER.info("codeGrade : {}", codeGrade);
+		LOGGER.info("ripenessLevel : {}", ripenessLevel);
+		LOGGER.info("expiryDate : {}", expiryDate);
+
+		InvInventorySummaries invSummaries = invInventorySummariesDao.get(poSkuCode, warehouse, area,
+				skuUuid, codeGrade, ripenessLevel, expiryDate);
+		if(invSummaries != null) {
+			return invSummaries;
+		}
+
+		List<InvInventorySummaries> summaries = invInventorySummariesDao.findAllBy(poSkuCode, warehouse, area,
+				skuUuid, codeGrade, ripenessLevel, expiryDate);
+		if(Utilities.isNotBlank(summaries)) {
+			if(summaries.size() > 1) {
+				LOGGER.info("Multiple summaries found, determining highest quantity ..");
+				invSummaries = summaries.stream().max(Comparator.comparing(InvInventorySummaries::getQty)).get();
+			} else {
+				invSummaries = summaries.get(0);
+			}
+		} else {
+			invSummaries = null;
+		}
+
+		return invSummaries;
+	}*/
+	/*public List<InvInventorySummaries> submitStockTake(JobPostRequest jobPostRequest, String email) {
+		JobSheetDto jobPost = jobPostRequest.getJobPost();
+
+		List<InvInventorySummaries> listSummaries;
+		if (Utilities.isNotBlank(jobPostRequest.getSource()) && jobPostRequest.getSource().equalsIgnoreCase(UPLOAD_TEXT)) {
+			this.saveInvHistory(jobPost, email);
+		} else {
+			JobSheetDto jobSheetDto = inventoryService.saveStaging(jobPost, 1, email, CODE_TRANSACTION_STOCK_TAKE);
+			InvStagingJob jobSheet = invStagingJobDao.get(jobSheetDto.getId(), CODE_TRANSACTION_STOCK_TAKE);
+			List<InvStaging> listStaging = invStagingDao.getDetailsByJob(jobSheet);
+			this.saveInvHistory(listStaging, email);
+		}
+		listSummaries = this.saveSummaries(jobPost, email);
+
+		return listSummaries;
+	}*/
+	//this.saveInvHistory(jobPost, email);
+	//this.saveSummaries(jobPost, email);
+
+StockTransferService :
+	//Integer ripenessLevel = Utilities.isBlank(history.getRipenessLevel()) ? 0 : history.getRipenessLevel();
+	//getUomFromPackSizeId(skuDto.getPackSizeId());
+    //				List<InvStaging> listStaging = invStagingDao.getDetailsByJob(stagingJob);
+    //				LOGGER.info("stock transfer staging saved:{} item", listStaging.size());
+    //				List<InvInventoryHistory> histories = this.saveInvHistory(listStaging, email);
+    //				LOGGER.info("stock transfer history saved:{} item ", histories.size());
+    //				this.saveSummaries(histories, email);
+
+UploadServices :
+    //				String uniqueFileName = multipartFile.getOriginalFilename();
+    //				LOGGER.info("filename:{}",uniqueFileName);
+    //				String url = awsService.uploadFileToS3bucket(uniqueFileName, file,propertyConfig.getS3BucketNameKey());
+    //				String url = awsService.uploadFileToS3bucket(uniqueFileName, file,"prod-inventory-mngt-media"); //prod bucket name sayurbox
+
+UserServices :
+	//public List<User> getActiveUsers() {
+	//	LOGGER.info("Fetching all active users");
+	//	return userRepository.findAllActiveUsers();
+	//}
+	/*public ValidateUserResponse getUserByEmail(String email) {
+		LOGGER.info("Fetching user by email id");
+		List<User> userByEmail = userRepository.findUserByEmail(email);
+		if (userByEmail == null || userByEmail.size() == 0)
+			return null;
+		else {
+			User user = userByEmail.get(0);
+			ValidateUserResponse dto = new ValidateUserResponse();
+			dto.setEmail(user.getEmail());
+			dto.setUserRole(Arrays.asList(user.getRole().split(",")));
+			dto.setWarehouseCode(user.getWarehouseCode());
+			WarehousesDto warehouse = ossService.getWarehouseByCode(user.getWarehouseCode());
+			if(warehouse != null) {
+				dto.setWarehouseUuid(warehouse.getId());
+				dto.setWarehouseName(warehouse.getName());
+			}
+			dto.setActive(user.getIsActive());
+			dto.setIsSuccess(true);
+			return dto;
+		}
+	}*/
+
+InventoryApiController :
+	//summariesDto.setRipenessLevel(ripenessLevel);
+
+WasteService :
+	//Integer ripenessLevel = invInventoryHistory.getRipenessLevel();
+	//Integer ripenessLevel = invInventoryHistory.getRipenessLevel();
+    //		String warehouse = "19744ad3-c498-11e9-bc06-42010ace910c"; //sentul prod
+    //		String warehouse = "c78a5512-8e78-11e9-9220-42010ace9102";
+
+Constants :
+	//public static final String OSS_OMS_URL = "oss_oms_url";
+	//public static final String OSS_WMS_URL = "oss_wms_url";
+	//public static final String OSS_DMS_URL = "oss_dms_url";
+	//public static final String WMS_URL = "wms_url";
+	//public static final String PACK_SIZE_URL = "/v2/pack-size?searchBy={searchBy}&searchVal={searchVal}";
+	//public static final String UOMS_URL = "/v2/uoms?searchBy={searchBy}&searchVal={searchVal}";
+
+Utilities :
+	//private static final DateFormat startDateFormat = new SimpleDateFormat("yyyy/MM/dd 00:00:00");
+	//private static final DateFormat endDateFormat = new SimpleDateFormat("yyyy/MM/dd 23:59:59");
+	//private static final DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+	/*public static void throwCustomException(final String serviceName, final String errorCode, String errorMsg) {
+		BaseException exception = ServiceErrorFactory.getException(serviceName, errorCode);
+		exception.setMessage(errorMsg);
+		throw exception;
+	}
+	public static void validate(Object object, List<Map<String, ActionEnum>> rules) {
+		StringBuilder stringBuilder = new StringBuilder();
+		for(Map<String, ActionEnum> map: rules) {
+			Boolean andFlag = Boolean.TRUE;
+			for(Map.Entry<String, ActionEnum> entry: map.entrySet()) {
+				if(ActionEnum.NOT_BLANK.equals(entry.getValue())) {
+					if(blankCheck(object, entry.getKey())) {
+						stringBuilder.append(entry.getKey() + " is required. ");
+						andFlag = Boolean.FALSE;
+					}
+				} else if(ActionEnum.NOT_NULL.equals(entry.getValue())) {
+					if(nullCheck(object, entry.getKey())) {
+						stringBuilder.append(entry.getKey() + " is required. ");
+						andFlag = Boolean.FALSE;
+					}
+				} else if(ActionEnum.NOT_EMPTY_LIST.equals(entry.getValue())){
+					if(listEmptyCheck(object, entry.getKey())) {
+						stringBuilder.append(entry.getKey() + " is required. ");
+						andFlag = Boolean.FALSE;
+					}
+				}
+			}
+			if(!andFlag)
+				break;
+		}
+		if(StringUtils.isNotBlank(stringBuilder.toString()))
+			Utilities.throwCustomException(WMS_SERVICE, INVALID_REQUEST, stringBuilder.toString());
+	}*/
+	/*public static void validateParametersInMap(Map<String, Object> map, List<String> params) {
+		if(MapUtils.isNotEmpty(map)) {
+			StringBuilder stringBuilder = new StringBuilder();
+			for(String param: params) {
+				if(Objects.isNull(map.get(param)) || StringUtils.isBlank(map.get(param).toString()))
+					stringBuilder.append(param+" is mandatory.");
+			}
+			if(StringUtils.isNotBlank(stringBuilder))
+				Utilities.throwCustomException(WMS_SERVICE, INVALID_REQUEST, stringBuilder.toString());
+			else
+				return;
+		}
+		throw ServiceErrorFactory.getException(WMS_SERVICE, INVALID_REQUEST);
+	}*/
+	/*public static void validateRequestPageLimits(SearchRequest request) {
+		if((request.getPage() != null && request.getPage() < 0) || (request.getLimit() != null && request.getLimit() < 1))
+			Utilities.throwCustomException(WMS_SERVICE, INVALID_REQUEST, "Invalid value of page/limit");
+	}*/
+	/*public static <T> List<T> parseCsvFileToBeanData(Class<T> type, MultipartFile file) {
+		try {
+			Reader reader = new InputStreamReader(file.getInputStream());
+			CsvToBean<T> csvToBean = new CsvToBeanBuilder(reader)
+					.withType(type)
+					.withIgnoreLeadingWhiteSpace(true).build();
+			return csvToBean.parse();
+		} catch (IOException e) {
+			log.info("Error occurred {} while parsing file {}", Utilities.exceptionFormatter(e), LocalDate.now());
+			Utilities.throwCustomException(WMS_SERVICE, ERROR_CODE_NOT_PRESENT, "Internal error");
+		}
+		return null;
+	}*/
+	/*public static <T> void saveRowsToCSVFile(List<T> rows, String filePath, Class<T> clazz)  {
+		log.debug("Starting csv creation for filePath {}", filePath);
+		try {
+			new File(filePath).getParentFile().mkdirs();
+			CustomMappingStrategy<T> mappingStrategy = new CustomMappingStrategy<>();
+			mappingStrategy.setType(clazz);
+			Writer writer = new FileWriter(filePath, false);
+			StatefulBeanToCsv<T> statefulBeanToCsv = new StatefulBeanToCsvBuilder<T>(writer).
+					withMappingStrategy(mappingStrategy).withSeparator(CSVWriter.DEFAULT_SEPARATOR).build();
+			statefulBeanToCsv.write(rows);
+			writer.close();
+		} catch(IOException | CsvRequiredFieldEmptyException | CsvDataTypeMismatchException | RuntimeException e) {
+			log.error("Error occurred while writing into csv {} for file path", exceptionFormatter(e), filePath);
+			throw new RuntimeException("CSV generation failed for reason: " + e.getMessage());
+		}
+	}*/
+
+RequestValidator :
+	/*public boolean createUser(CreateUserRequest req) {
+		if (!StringUtils.isEmpty(req.getRole())) {
+			StringTokenizer tokenizer = new StringTokenizer(req.getRole(), ",");
+			while (tokenizer.hasMoreTokens())
+				if (!WmsUtil.isValidRole(tokenizer.nextToken()))
+					return false;
+		}
+
+		return validateUser(req.getEmail()) && !StringUtils.isEmpty(req.getRole())
+				&& !StringUtils.isEmpty(req.getWarehouseCode()) && !StringUtils.isEmpty(req.getCreatedBy());
+	}
+	public boolean updateUser(UpdateUserRequest req) {
+		if (!StringUtils.isEmpty(req.getRole())) {
+			StringTokenizer tokenizer = new StringTokenizer(req.getRole(), ",");
+			while (tokenizer.hasMoreTokens())
+				if (!WmsUtil.isValidRole(tokenizer.nextToken()))
+					return false;
+		}
+		return !StringUtils.isEmpty(req.getEmail()) && !StringUtils.isEmpty(req.getUpdatedBy());
+	}
+
+	public boolean deactivateUser(DeactivateUserRequest req) {
+		return !StringUtils.isEmpty(req.getEmail()) && !StringUtils.isEmpty(req.getUpdatedBy());
+	}*/
+
+InventoryService :
+    //.substring(0,50) + "...");
+    //            LOGGER.info("list param sync sku: {}", Utilities.objToJsonString(listSyncSku));
+    //                LOGGER.info("sync result: {}", Utilities.objToJsonString(result));
+    //            LOGGER.info("sync result: {}", Utilities.objToJsonString(errorResponse));
+    /*  why?  && listStaging. size() < 1)){ */
+
+StockTransferService :
+    //				return (StockTransferResponse) httpService.postHeaders(OSS_OMS_URL + WMS_STOCK_TRANSFER, StockTransferResponse.class, objRequest, new HashMap<>(), headers);
+
+SyncService :
+    //		catch (HttpClientErrorException e){ // status code 4xx
+    //			LOGGER.info("sync error http client Result {} ", e);
+    //			InvSyncHistory invSyncHistory = new InvSyncHistory();
+    //			invSyncHistory.setWarehouse(warehouseUuid);
+    //			invSyncHistory.setModule(module);
+    //			invSyncHistory.setResult(false);
+    //			invSyncHistory.setCreatedAt(Utilities.getCurrentDateTime());
+    //			invSyncHistory.setCreatedBy(createdByMail);
+    //			invSyncHistory.setResponseMessage("response status :"+e.getStatusCode()+" "+ e.getStatusText());
+    //			InvSyncHistory syncHistoryResult = invSyncHistoryDao.save(invSyncHistory);
+    //			SyncSkusDataResponse errorResponse = this.getObjectFromString(e.getResponseBodyAsString());
+    //			assert errorResponse != null : "Error Response is Null";
+    //			LOGGER.info("sync result :{}, message:{}", errorResponse.getIsSuccess(),e.getStatusCode()+" "+ e.getStatusText());
+    //
+    //			if(Utilities.isNotBlank(errorResponse.getData())){
+    //				List<InvSyncHistoryDetail> listSyncDetailHist = new ArrayList<>();
+    //				List<SyncSkuResponseDto> listDetail = errorResponse.getData();
+    //
+    //				for(SyncSkuResponseDto itemDetail:listDetail){
+    //					String reason =  Boolean.TRUE.equals(itemDetail.getSuccessFlag()) ? itemDetail.getSuccessMsg():itemDetail.getErrorMsg();
+    //					InvSyncHistoryDetail syncHistDetail = new InvSyncHistoryDetail();
+    //					syncHistDetail.setHistoryId(syncHistoryResult.getId());
+    //					syncHistDetail.setResult(itemDetail.getSuccessFlag());
+    //					syncHistDetail.setReason(reason);
+    //					syncHistDetail.setCreatedBy(createdByMail);
+    //
+    //					if(Utilities.isNotBlank(itemDetail.getInvDetails())){
+    //						SyncSkuResponseDetailDto syncDetailDto = itemDetail.getInvDetails();
+    //						syncHistDetail.setSkuNumber(syncDetailDto.getSkuNumber());
+    //						syncHistDetail.setSupplierName(syncDetailDto.getSupplierName());
+    //						syncHistDetail.setSkuUuid(syncDetailDto.getSku_uuid());
+    //						syncHistDetail.setSkuDescription(syncDetailDto.getSkuDescription());
+    //					}
+    //
+    //					listSyncDetailHist.add(syncHistDetail);
+    //				}
+    //
+    //				List<InvSyncHistoryDetail> savedDetailSync = invSyncHistoryDetailDao.save(listSyncDetailHist);
+    //				LOGGER.info("saved to log sync history detail size {}", savedDetailSync.size());
+    //			}
+    //
+    //			return errorResponse;
+    //		}catch (HttpServerErrorException e){ // status code 5xx
+    //			LOGGER.info("sync error http server Result {} ", e);
+    //			InvSyncHistory invSyncHistory = new InvSyncHistory();
+    //			invSyncHistory.setWarehouse(warehouseUuid);
+    //			invSyncHistory.setModule(module);
+    //			invSyncHistory.setResult(false);
+    //			invSyncHistory.setCreatedAt(Utilities.getCurrentDateTime());
+    //			invSyncHistory.setCreatedBy(createdByMail);
+    //			invSyncHistory.setResponseMessage("response status :"+e.getStatusCode()+" "+ e.getStatusText());
+    //			InvSyncHistory syncHistoryResult = invSyncHistoryDao.save(invSyncHistory);
+    //			SyncSkusDataResponse errorResponse = this.getObjectFromString(e.getResponseBodyAsString());
+    //			LOGGER.info("sync result :{}, message:{}", errorResponse.getIsSuccess(),e.getStatusCode()+" "+ e.getStatusText());
+    //			return errorResponse;
+    //		}
+
+AdditionalInbound :
+    //        LOGGER.info("save JobPostRequest : {}", jobPostRequest);
+    //SyncSkusDataResponse syncResult = syncService.syncSkus(jobPost.getWarehouseSource(), skuIds, email, CODE_TRANSACTION_INBOUND);
+
+Outbound :
+	//SyncSkusDataResponse syncResult = syncService.syncSkus(jobPost.getWarehouseSource(), skuIds, email, CODE_TRANSACTION_OUTBOUND);
+
+InventoryApi :
+	//SyncSkusDataResponse syncResult = syncService.syncSkus(summariesDto.getWarehouse(), skuIds, "system", CODE_TRANSACTION_INBOUND);
+	//LOGGER.info("sync Result {} : {}", CODE_TRANSACTION_INBOUND, syncResult.getIsSuccess());
+	/* commented for production data test
+	// sync sku
+	SyncSkusDataResponse syncResult = syncService.syncSkus(new ArrayList<>(warehouseHolder.values()),skuIds,"system",CODE_TRANSACTION_INBOUND);
+	LOGGER.info("sync Result {} : {}", CODE_TRANSACTION_INBOUND, syncResult.getIsSuccess());
+	*/
+
+Repack :
+    //SyncSkusDataResponse syncResult = syncService.syncSkus(jobPost.getWarehouseSource(), skuIds, email, CODE_TRANSACTION_REPACK);
+
+Stock Movement :
+	//SyncSkusDataResponse syncResult = syncService.syncSkus(jobPost.getWarehouseSource(), skuIds, email, CODE_TRANSACTION_STOCK_MOVEMENT);
+
+Stock Take :
+	//SyncSkusDataResponse syncResult = syncService.syncSkus(jobPost.getWarehouseSource(), skuIds, email, CODE_TRANSACTION_STOCK_TAKE);
+
+Stock Transfer :
+    //SyncSkusDataResponse syncResult = syncService.syncSkus(jobPost.getWarehouseSource(), skuIds, email, CODE_TRANSACTION_STOCK_TRANSFER);
+
+Waste :
+	//SyncSkusDataResponse syncResult = syncService.syncSkus(jobPost.getWarehouseSource(), skuIds, email, CODE_TRANSACTION_WASTE);
+
+InvMenu :
+    //	@Size(max=50)
+    //	@Column(name="menu_url",length =50 )
+    //	private String menuUrl;
+    //
+    //	@Size(max=10)
+    //	@Column(name="menu_icon_class",length =10 )
+    //	private String menuIconClass;
+    //
+    //	@Column(name="level")
+    //	private int level;
+
+InvUserRequest:
+    //    private List<InvModulesRequest> listModuleAccess;
+    //    private List<InvUserCategoryRequest> listCategoryUuid;
+
+AdditionalOutboundService :
+    //						var requestResponse = inventoryService.getSavedInvSummariesDTO(jobPost, listInvSummaries);
+    //						map.put(ISSUBMITTED, listInvSummaries.size() > 0 ? true : false);
+    //						map.put(RESPONSES, requestResponse);
+    //						map.put(STATUS,STATUS_COMPLETED);
+    //						inventoryService.setSessionKeyValues(jobPostRequest.getSubmitKey(), map);
+
+InventoryService :
+    //logger.debug("production warehouse areas size : {}", productionAreas.size());
+    //logger.debug("code description found : {}", listOfCodeDescription.size());
+
+            //logger.info("PackSizeDto : {}", packSizeDto);
+                //logger.info("SkuUomsDto : {}", skuUomsDto);
+                    //logger.info("list sku uuid : {}", skuUuids);
+                            //logger.info("Repack listSkuDto per Sku : {} - {}", targetRepackProgress, itemSkuId);
+                            //logger.info("Movement listSkuDto per Sku : {} - {}", targetMovementProgress, itemSkuId);
+                    //logger.info("list sku uuid : {}", skuUuidSummaries);
+                    //logger.info("sku Searchs : {} ", skuSearchs);
+                                //List<String> skuUuids = new ArrayList<>();
+                                //skuUuids.add(itemSkuid);
+        //logger.info("Target Date : {}" ,categoryUsers);
+                //logger.info("sku_uuids : {}", skuUuidSummaries);
+                //logger.info("Waste skuSearches: {} ", skuSearches.size());
+
+StorageShelfController :
+    //            String createdBy = ThreadContext.get(USER_EMAIL);
+
+OSSService:
+//			logger.info("Warehouse found : {}", warehouseList.size());
+		//String url = ossWmsUrl + Constants.SKU_SUMMARIES_URL + "/filter?skuDescription="+description;
+		//map.put(SKU_DESCRIPTION, url);
+		//String url = ossWmsUrl + Constants.SKU_SUMMARIES_URL + "/filter?skuDescription={skuDescription}&category={category}&limit={limit}";
+		//String url = ossWmsUrl + Constants.SKU_SUMMARIES_URL + "/filter?skuBarcode={skuBarcode}";
+		//String url = ossWmsUrl + Constants.SKU_SUMMARIES_URL + "/filter?skuDescription={skuDescription}&limit={limit}";
+			//logger.info("Fetching SKU data from OSS");
+//			logger.info("SKU found : {}", skuList.size());
+			//logger.info("packSizeMap size : {}", packSizeMap.size());
+			//logger.info("Getting packSize from REDIS for uuid : {}", uuid);
+			//logger.info("response is success:{}",response.getIsSuccess());
+			//logger.info("response utilities is blank:{}",Utilities.isBlank(response.getData()));
+		//logger.info("response sku:{}",response.getSkuData().get(0));
+			//logger.info("uomMap size : {}", uomMap.size());
+			//logger.info("Getting UOM from REDIS for uuid : {}", uuid);
+			//logger.info("variantMap size : {}", variantMap.size());
+			//logger.info("Getting variant from REDIS for uuid : {}", uuid);
+			//logger.info("categoryMap size : {}", categoryMap.size());
+			//logger.info("Getting category from REDIS for uuid : {}", uuid);
+
+		//logger.info("get sku from cache:{}",listSku.size());
+
+			//logger.info("cache get in here");
+		//String endpoint = ossWmsUrl + Constants.SKU_SUMMARIES_URL + "/filter?skuNumber="+skuNumber;
+
+RedisService:
+// WmsUtil.exceptionFormatter(e)
+
+RepackService:
+		//logger.info(REPACK_LIST_UPDATE_SUMMARIES, summariesHolder.values());
+//		Map<String, InvInventorySummaries> summariesHolder = new HashMap<>();
+//invWarehouseAreaDao.get(areaSource);
+//invWarehouseAreaDao.get(areaTarget);
+//invWarehouseAreaDao.getByWarehouseUuidAndTypeId(warehouse, areaType);
+//saveTargetRepack(warehouse, skuUuid, repackTargetDate, skuItemWeight.getSlot().getValue(), partialPack.intValue(), currentQty, email);
+                                    	//logger.info("remainingQty : {}", remainingQty);
+										//logger.info("summary.getQty() : {}", summary.getQty());
+										//logger.info("partialPack : {}", partialPack);
+										//saveTargetRepack(warehouse, skuUuid, repackTargetDate, skuItemWeight.getSlot().getValue(), partialPack.intValue(), currentQty, email);
+
+		//logger.info(REPACK_LIST_UPDATE_SUMMARIES, summariesHolder.values());
+//		List<InvInventorySummaries> listUpdate = invInventorySummariesDao.saveAll(new ArrayList<>(summariesHolder.values()));
+//		logger.info(REPACK_LIST_UPDATE, listUpdate.size());
+//		return listUpdate;
+//					logger.debug("list repack summaries: {}", listInvSummaries.size());
+
+		//logger.info("slotOri : {}", slotOri);
+		//logger.info("slot : {}", slot);
+		//logger.info("pack : {}", pack);
+		//logger.info("packUos : {}", packUos);
+
+			//logger.info("totalPackOri 0 : {}", totalPackOri);
+			//logger.info("totalPackUosOri 0 : {}", totalPackUosOri);
+				//logger.info("TotalPack 1 : {}", targetRepack.getTotalPack());
+				//logger.info("TotalPackUos 1 : {}", targetRepack.getTotalPackUos());
+				//logger.info("remainingPack 0 : {}", remainingPack);
+				//logger.info("remainingPackUos 0 : {}", remainingPackUos);
+					//logger.info("remainingPack 1 : {}", remainingPack);
+					//logger.info("remainingPackUos 1 : {}", remainingPackUos);
+						//logger.info("totalPackOri 1 : {}", totalPackOri);
+						//logger.info("totalPackUosOri 1 : {}", totalPackUosOri);
+							//logger.info("TotalPack 2 : {}", currentTargetRepack.getTotalPack());
+							//logger.info("TotalPackUos 2 : {}", currentTargetRepack.getTotalPackUos());
+							//logger.info("TargetUom : {}", currentTargetRepack.getTargetUom());
+							//logger.info("totalPackOri : {}", totalPackOri);
+							//logger.info("neededPack 1 : {}", neededPack);
+								//logger.info("remainingPack < neededPack");
+							//logger.info("neededPack 2 : {}", neededPack);
+							//logger.info("remainingPack 2 : {}", remainingPack);
+							//logger.info("remainingPackUos 2 : {}", remainingPackUos);
+							//logger.info("neededPackUos : {}", neededPackUos);
+							//logger.info("remainingPack 3 : {}", remainingPack);
+							//logger.info("remainingPackUos 3 : {}", remainingPackUos);
+							//logger.info("TotalPack 3 : {}", currentTargetRepack.getTotalPack());
+							//logger.info("TotalPackUos 3 : {}", currentTargetRepack.getTotalPackUos());
+							//logger.info("remainingPack 3 : {}", remainingPack);
+							//logger.info("remainingPackUos 3 : {}", remainingPackUos);
+							//logger.info("TotalPack 3 : {}", currentTargetRepack.getTotalPack());
+							//logger.info("TotalPackUos 3 : {}", currentTargetRepack.getTotalPackUos());
+							//logger.info("TotalPack 4 : {}", currentTargetRepack.getTotalPack());
+							//logger.info("TotalPackUos 4 : {}", currentTargetRepack.getTotalPackUos());
+							//invWarehouseAreaDao.get(jobPost.getAreaSource());
+							//invWarehouseAreaDao.getByWarehouseUuidAndTypeId(jobPost.getWarehouseSource(), WAREHOUSE_AREA_STAGING_TYPE_ID);
+							//invWarehouseAreaDao.getByWarehouseUuidAndTypeId(jobPost.getWarehouseSource(), areaType);
+
+StockTakeService :
+		    //			Map<String,Object> map = (Map<String,Object>)inventoryService.getSessionSubmit(jobPostRequest.getSubmitKey());
+//			if(inventoryService.checkIsKeyExist(jobPostRequest.getSubmitKey())) {
+//				if (inventoryService.checkKeyStatus(jobPostRequest.getSubmitKey())) {
+
+StorageContainerService:
+//                  Integer lastSequenceNumber = Utilities.isNotBlank(storageContainer) ? storageContainer.getSequenceNumber() : 0;
+
+SyncServices:
+//					if (!logger.isDebugEnabled()) {
+//						logger.info("saved to log sync history detail {}", Utilities.objToJsonString(savedDetailSync));
+//					}
+//			logger.info("sync History Result {} records", syncHistoryResult.size());
+
+StockMovementService:
+//			String warehouse = invInventoryHistory.getWarehouseDestination();
+ //inventoryService.validateJob(jobPost);
+
+ UserService :
+  //invMenuDao.findByCodeIn(listMenucode);
+  //invMenuDao.findByCodeIn(listMenucode);
+//					userDto = new InvUserDto();
